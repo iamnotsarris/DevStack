@@ -20,12 +20,12 @@ function CTA() {
         <motion.div
           animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
+          className="hidden md:absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, 20, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
+          className="hidden md:absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
         />
 
         {/* Grid animado */}

@@ -11,17 +11,16 @@ import heroImg from "../../assets/logo.png";
 import { whatsappLink } from "../../data/content.js";
 import { fadeUpVariant } from "../../lib/animations";
 import { scrollToId } from "../../lib/scrollTo";
+import useMobile from "../../hooks/useIsMobile.js";
 
 function Hero() {
+  const isMobile = useMobile();
+
   return (
     <section
       id="home"
       className="relative flex items-center justify-center min-h-screen p-4 md:p-6 w-full overflow-hidden"
     >
-      {/* ============================= */}
-      {/* FUNDO EXTRAGAVANTE             */}
-      {/* ============================= */}
-
       {/* Grid animado de fundo */}
       <div
         className="absolute inset-0 opacity-25 pointer-events-none"
@@ -36,62 +35,59 @@ function Hero() {
         }}
       />
 
-      {/* Orbs coloridos flutuantes */}
+      {/* Orbs — só desktop */}
       <motion.div
         animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-10 left-10 w-72 h-72 rounded-full bg-purple-600/25 blur-[100px] pointer-events-none"
+        className="hidden md:absolute top-10 left-10 w-72 h-72 rounded-full bg-purple-600/25 blur-[100px] pointer-events-none"
       />
       <motion.div
         animate={{ y: [0, 30, 0], x: [0, -20, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cyan-500/25 blur-[120px] pointer-events-none"
+        className="hidden md:absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cyan-500/25 blur-[120px] pointer-events-none"
       />
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
         transition={{ duration: 6, repeat: Infinity }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue-600/15 blur-[150px] pointer-events-none"
+        className="hidden md:absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue-600/15 blur-[150px] pointer-events-none"
       />
 
-      {/* Sparkles piscando */}
-      {[...Array(18)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute pointer-events-none"
-          style={{
-            left: `${(i * 37 + 7) % 100}%`,
-            top: `${(i * 53 + 11) % 100}%`,
-          }}
-          animate={{
-            opacity: [0, 1, 0],
-            scale: [0, 1.2, 0],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 3 + (i % 3),
-            repeat: Infinity,
-            delay: i * 0.25,
-            ease: "easeInOut",
-          }}
-        >
-          <Star
-            size={6 + (i % 3) * 3}
-            className={
-              i % 2 === 0
-                ? "text-cyan-400 fill-cyan-400"
-                : "text-purple-400 fill-purple-400"
-            }
-          />
-        </motion.div>
-      ))}
+      {/* Sparkles — só desktop */}
+      {!isMobile &&
+        [...Array(18)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute pointer-events-none"
+            style={{
+              left: `${(i * 37 + 7) % 100}%`,
+              top: `${(i * 53 + 11) % 100}%`,
+            }}
+            animate={{
+              opacity: [0, 1, 0],
+              scale: [0, 1.2, 0],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 3 + (i % 3),
+              repeat: Infinity,
+              delay: i * 0.25,
+              ease: "easeInOut",
+            }}
+          >
+            <Star
+              size={6 + (i % 3) * 3}
+              className={
+                i % 2 === 0
+                  ? "text-cyan-400 fill-cyan-400"
+                  : "text-purple-400 fill-purple-400"
+              }
+            />
+          </motion.div>
+        ))}
 
       {/* Linhas de glow topo / base */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-80" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-80" />
-
-      {/* ============================= */}
-      {/* CONTEÚDO PRINCIPAL             */}
-      {/* ============================= */}
 
       <motion.div
         initial="hidden"
@@ -101,16 +97,18 @@ function Hero() {
       >
         {/* ---------- TERMINAL ---------- */}
         <div className="w-full max-w-[20rem] sm:max-w-md lg:max-w-lg xl:max-w-xl flex justify-center mt-6 lg:mt-0 relative">
-          {/* Glow cônico rotativo */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-8 rounded-[2rem] opacity-40 blur-3xl pointer-events-none"
-            style={{
-              background:
-                "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-            }}
-          />
+          {/* Glow cônico rotativo — só desktop */}
+          {!isMobile && (
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-8 rounded-[2rem] opacity-40 blur-3xl pointer-events-none"
+              style={{
+                background:
+                  "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
+              }}
+            />
+          )}
 
           <motion.div
             initial={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -118,22 +116,19 @@ function Hero() {
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             whileHover={{ y: -6, rotateX: 2, rotateY: -2 }}
             style={{ transformPerspective: 1000 }}
-            className="relative w-full rounded-2xl overflow-hidden border border-purple-500/40 bg-black/80 backdrop-blur-xl shadow-[0_0_60px_-15px_rgba(97,34,197,0.7),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+            className="relative w-full rounded-2xl overflow-hidden border border-purple-500/40 bg-black/80 md:backdrop-blur-xl shadow-[0_0_60px_-15px_rgba(97,34,197,0.7),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
           >
-            {/* Borda animada superior */}
             <motion.div
               animate={{ x: ["-100%", "200%"] }}
               transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
               className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
             />
-            {/* Borda animada inferior */}
             <motion.div
               animate={{ x: ["200%", "-100%"] }}
               transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
               className="absolute bottom-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-purple-400 to-transparent"
             />
 
-            {/* Barra do terminal */}
             <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-gradient-to-r from-purple-500/15 via-transparent to-cyan-500/15">
               <span className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)]" />
               <span className="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.9)]" />
@@ -149,7 +144,6 @@ function Hero() {
               </motion.div>
             </div>
 
-            {/* Corpo do terminal */}
             <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed">
               <p className="text-purple-400">
                 <span className="text-gray-500">$</span> npx
@@ -179,7 +173,6 @@ function Hero() {
             </div>
           </motion.div>
 
-          {/* Badges flutuantes nas bordas do terminal */}
           <motion.div
             animate={{ y: [-6, 6, -6], rotate: [-2, 2, -2] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -198,7 +191,6 @@ function Hero() {
 
         {/* ---------- TEXTO ---------- */}
         <div className="flex flex-col gap-6 md:gap-8 max-w-xl w-full text-center lg:text-left items-center lg:items-start">
-          {/* Badge com shimmer */}
           <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -219,7 +211,6 @@ function Hero() {
             <span className="relative">Automação • IoT • Web</span>
           </motion.span>
 
-          {/* Título gigante com glow triplo */}
           <div className="relative flex flex-col sm:flex-row items-center gap-4 md:gap-6">
             <motion.div
               animate={{
@@ -274,7 +265,6 @@ function Hero() {
             </motion.li>
           </ul>
 
-          {/* CTAs extravagantes */}
           <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
             <a
               href={whatsappLink}
@@ -314,7 +304,6 @@ function Hero() {
         </div>
       </motion.div>
 
-      {/* ---------- SCROLL INDICATOR ---------- */}
       <motion.button
         type="button"
         onClick={() => scrollToId("sobre")}

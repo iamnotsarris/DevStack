@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "../data/content.js";
 import LazySketchfab from "../components/LazySketchfab.jsx";
+import useMobile from "../hooks/useIsMobile.js";
 
 const models = [
   {
@@ -80,6 +81,8 @@ const models = [
 ];
 
 export default function Models3D() {
+  const isMobile = useMobile();
+
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
@@ -100,46 +103,46 @@ export default function Models3D() {
       <motion.div
         animate={{ x: [0, 50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
+        className="hidden md:block fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
       />
       <motion.div
         animate={{ x: [0, -40, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
+        className="hidden md:block fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
       />
-      {/* Sparkles */}
-      {[...Array(12)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="fixed pointer-events-none"
-          style={{
-            left: `${(i * 43 + 7) % 100}%`,
-            top: `${(i * 61 + 15) % 100}%`,
-          }}
-          animate={{
-            opacity: [0, 1, 0],
-            scale: [0, 1.3, 0],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 3 + (i % 3),
-            repeat: Infinity,
-            delay: i * 0.3,
-          }}
-        >
-          <Star
-            size={8 + (i % 3) * 4}
-            className={
-              i % 2 === 0
-                ? "text-purple-400 fill-purple-400"
-                : "text-cyan-400 fill-cyan-400"
-            }
-          />
-        </motion.div>
-      ))}
+
+      {!isMobile &&
+        [...Array(18)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="fixed pointer-events-none"
+            style={{
+              left: `${(i * 43 + 7) % 100}%`,
+              top: `${(i * 61 + 15) % 100}%`,
+            }}
+            animate={{
+              opacity: [0, 1, 0],
+              scale: [0, 1.3, 0],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 3 + (i % 3),
+              repeat: Infinity,
+              delay: i * 0.3,
+            }}
+          >
+            <Star
+              size={8 + (i % 3) * 4}
+              className={
+                i % 2 === 0
+                  ? "text-purple-400 fill-purple-400"
+                  : "text-cyan-400 fill-cyan-400"
+              }
+            />
+          </motion.div>
+        ))}
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Botão Voltar */}
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -168,7 +171,6 @@ export default function Models3D() {
           </motion.div>
         </div>
 
-        {/* Cabeçalho */}
         <div className="flex flex-col mb-12 text-center md:text-left">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
@@ -228,7 +230,6 @@ export default function Models3D() {
           </motion.div>
         </div>
 
-        {/* Grid de Modelos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {models.map((model, idx) => (
             <motion.div
@@ -246,9 +247,8 @@ export default function Models3D() {
                 borderColor: "rgba(168,85,247,0.6)",
               }}
               style={{ transformPerspective: 1000 }}
-              className="group relative flex flex-col bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
+              className="group relative flex flex-col bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
             >
-              {/* Borda superior animada */}
               <motion.div
                 animate={{ x: ["-100%", "200%"] }}
                 transition={{
@@ -258,7 +258,6 @@ export default function Models3D() {
                 }}
                 className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-10"
               />
-              {/* Borda inferior animada */}
               <motion.div
                 animate={{ x: ["200%", "-100%"] }}
                 transition={{
@@ -269,13 +268,10 @@ export default function Models3D() {
                 className="absolute bottom-0 left-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-purple-400 to-transparent z-10"
               />
 
-              {/* Glow no hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
 
-              {/* Container do Iframe */}
               <div className="relative">
                 <LazySketchfab modelUrl={model.url} title={model.title} />
-                {/* Badge flutuante */}
                 <motion.div
                   animate={{ y: [-4, 4, -4] }}
                   transition={{
@@ -289,7 +285,6 @@ export default function Models3D() {
                 </motion.div>
               </div>
 
-              {/* Informações */}
               <div className="relative p-5 flex flex-col grow">
                 <h2 className="text-lg font-bold text-white mb-1 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 group-hover:bg-clip-text transition-all duration-300">
                   {model.title}
@@ -300,26 +295,23 @@ export default function Models3D() {
           ))}
         </div>
 
-        {/* CTA FINAL EXTRAGAVANTE */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-20 relative overflow-hidden bg-gradient-to-br from-purple-500/15 via-black/60 to-blue-600/15 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
+          className="mt-20 relative overflow-hidden bg-gradient-to-br from-purple-500/15 via-black/60 to-blue-600/15 md:backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
         >
-          {/* Orbs flutuantes */}
           <motion.div
             animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.2, 1] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
+            className="hidden md:block absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
           />
           <motion.div
             animate={{ x: [0, -30, 0], y: [0, 20, 0], scale: [1, 1.2, 1] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
+            className="hidden md:block absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
           />
-          {/* Grid */}
           <div
             className="absolute inset-0 opacity-15 pointer-events-none"
             style={{
@@ -332,29 +324,30 @@ export default function Models3D() {
                 "radial-gradient(ellipse at center, black 30%, transparent 70%)",
             }}
           />
-          {/* Sparkles */}
-          {[...Array(10)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute pointer-events-none"
-              style={{
-                left: `${(i * 41 + 15) % 100}%`,
-                top: `${(i * 53 + 20) % 100}%`,
-              }}
-              animate={{ opacity: [0, 1, 0], scale: [0, 1.3, 0] }}
-              transition={{
-                duration: 2.5 + (i % 2),
-                repeat: Infinity,
-                delay: i * 0.3,
-              }}
-            >
-              <Sparkles
-                size={8 + (i % 3) * 4}
-                className={i % 2 === 0 ? "text-purple-400" : "text-cyan-400"}
-              />
-            </motion.div>
-          ))}
-          {/* Bordas animadas */}
+
+          {!isMobile &&
+            [...Array(10)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute pointer-events-none"
+                style={{
+                  left: `${(i * 41 + 15) % 100}%`,
+                  top: `${(i * 53 + 20) % 100}%`,
+                }}
+                animate={{ opacity: [0, 1, 0], scale: [0, 1.3, 0] }}
+                transition={{
+                  duration: 2.5 + (i % 2),
+                  repeat: Infinity,
+                  delay: i * 0.3,
+                }}
+              >
+                <Sparkles
+                  size={8 + (i % 3) * 4}
+                  className={i % 2 === 0 ? "text-purple-400" : "text-cyan-400"}
+                />
+              </motion.div>
+            ))}
+
           <motion.div
             animate={{ x: ["-100%", "200%"] }}
             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
@@ -366,17 +359,18 @@ export default function Models3D() {
             className="absolute bottom-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
           />
 
-          {/* Ícone com glow cônico rotativo */}
           <div className="relative mb-2">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-              className="absolute -inset-4 rounded-2xl opacity-50 blur-xl"
-              style={{
-                background:
-                  "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-              }}
-            />
+            {!isMobile && (
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-4 rounded-2xl opacity-50 blur-xl"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
+                }}
+              />
+            )}
             <motion.div
               animate={{ y: [0, -6, 0], rotate: [0, 5, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}

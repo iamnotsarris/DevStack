@@ -52,7 +52,7 @@ function Vision() {
         <motion.div
           animate={{ y: [0, -20, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-1/2 -right-32 w-80 h-80 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
+          className="hidden md:absolute top-1/2 -right-32 w-80 h-80 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
         />
 
         {/* Sparkles */}

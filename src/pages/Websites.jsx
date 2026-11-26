@@ -4,6 +4,7 @@ import { ArrowLeft, ExternalLink, Sparkles, Star, Globe } from "lucide-react";
 import SIGEP from "../assets/Websites/sigep.png";
 import RESOURCEFLOW from "../assets/Websites/resourceflow.png";
 import { Helmet } from "react-helmet-async";
+import useMobile from "../hooks/useIsMobile.js";
 
 const projects = [
   {
@@ -37,6 +38,8 @@ const projects = [
 ];
 
 export default function Websites() {
+  const isMobile = useMobile();
+
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
@@ -57,45 +60,46 @@ export default function Websites() {
       <motion.div
         animate={{ x: [0, 50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
+        className="hidden md:block fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
       />
       <motion.div
         animate={{ x: [0, -40, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
+        className="hidden md:block fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
       />
-      {[...Array(12)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="fixed pointer-events-none"
-          style={{
-            left: `${(i * 43 + 7) % 100}%`,
-            top: `${(i * 61 + 15) % 100}%`,
-          }}
-          animate={{
-            opacity: [0, 1, 0],
-            scale: [0, 1.3, 0],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 3 + (i % 3),
-            repeat: Infinity,
-            delay: i * 0.3,
-          }}
-        >
-          <Star
-            size={8 + (i % 3) * 4}
-            className={
-              i % 2 === 0
-                ? "text-purple-400 fill-purple-400"
-                : "text-cyan-400 fill-cyan-400"
-            }
-          />
-        </motion.div>
-      ))}
+
+      {!isMobile &&
+        [...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="fixed pointer-events-none"
+            style={{
+              left: `${(i * 43 + 7) % 100}%`,
+              top: `${(i * 61 + 15) % 100}%`,
+            }}
+            animate={{
+              opacity: [0, 1, 0],
+              scale: [0, 1.3, 0],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 3 + (i % 3),
+              repeat: Infinity,
+              delay: i * 0.3,
+            }}
+          >
+            <Star
+              size={8 + (i % 3) * 4}
+              className={
+                i % 2 === 0
+                  ? "text-purple-400 fill-purple-400"
+                  : "text-cyan-400 fill-cyan-400"
+              }
+            />
+          </motion.div>
+        ))}
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Botão Voltar */}
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -124,7 +128,6 @@ export default function Websites() {
           </motion.div>
         </div>
 
-        {/* Cabeçalho */}
         <div className="flex flex-col mb-12 text-center md:text-left">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
@@ -188,7 +191,6 @@ export default function Websites() {
           </motion.div>
         </div>
 
-        {/* Grid de Projetos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {projects.map((project, index) => (
             <motion.div
@@ -206,9 +208,8 @@ export default function Websites() {
                 borderColor: "rgba(168,85,247,0.6)",
               }}
               style={{ transformPerspective: 1000 }}
-              className="group relative flex flex-col bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
+              className="group relative flex flex-col bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
             >
-              {/* Borda superior animada */}
               <motion.div
                 animate={{ x: ["-100%", "200%"] }}
                 transition={{
@@ -218,7 +219,6 @@ export default function Websites() {
                 }}
                 className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-20"
               />
-              {/* Borda inferior animada */}
               <motion.div
                 animate={{ x: ["200%", "-100%"] }}
                 transition={{
@@ -229,10 +229,8 @@ export default function Websites() {
                 className="absolute bottom-0 left-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-purple-400 to-transparent z-20"
               />
 
-              {/* Glow no hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
 
-              {/* Imagem */}
               <div className="relative w-full aspect-video overflow-hidden bg-[#111]">
                 <img
                   src={project.image}
@@ -240,7 +238,6 @@ export default function Websites() {
                   className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
-                {/* Badge flutuante */}
                 <motion.div
                   animate={{ y: [-4, 4, -4] }}
                   transition={{
@@ -254,7 +251,6 @@ export default function Websites() {
                 </motion.div>
               </div>
 
-              {/* Info */}
               <div className="relative p-6 flex flex-col grow">
                 <h2 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 group-hover:bg-clip-text transition-all duration-300">
                   {project.title}

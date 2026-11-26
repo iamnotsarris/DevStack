@@ -24,7 +24,7 @@ function Team() {
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-0 left-1/4 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
+          className="hidden md:absolute top-0 left-1/4 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
         />
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
@@ -33,7 +33,7 @@ function Team() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-cyan-500/15 blur-[100px] pointer-events-none"
+          className="hidden md:absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-cyan-500/15 blur-[100px] pointer-events-none"
         />
 
         {/* Borda superior animada */}

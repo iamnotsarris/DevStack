@@ -14,9 +14,9 @@ import {
   Check,
   ArrowRight,
   Star,
-  Zap,
 } from "lucide-react";
 import { whatsappLink } from "../data/content.js";
+import useMobile from "../hooks/useIsMobile.js";
 
 const systems = [
   {
@@ -107,6 +107,8 @@ const perks = [
 ];
 
 export default function TailorMade() {
+  const isMobile = useMobile();
+
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
@@ -127,45 +129,46 @@ export default function TailorMade() {
       <motion.div
         animate={{ x: [0, 50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
         transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
+        className="hidden md:block fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
       />
       <motion.div
         animate={{ x: [0, -40, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
         transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-        className="fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
+        className="hidden md:block fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
       />
-      {[...Array(12)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="fixed pointer-events-none"
-          style={{
-            left: `${(i * 43 + 7) % 100}%`,
-            top: `${(i * 61 + 15) % 100}%`,
-          }}
-          animate={{
-            opacity: [0, 1, 0],
-            scale: [0, 1.3, 0],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 3 + (i % 3),
-            repeat: Infinity,
-            delay: i * 0.3,
-          }}
-        >
-          <Star
-            size={8 + (i % 3) * 4}
-            className={
-              i % 2 === 0
-                ? "text-purple-400 fill-purple-400"
-                : "text-cyan-400 fill-cyan-400"
-            }
-          />
-        </motion.div>
-      ))}
+
+      {!isMobile &&
+        [...Array(12)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="fixed pointer-events-none"
+            style={{
+              left: `${(i * 43 + 7) % 100}%`,
+              top: `${(i * 61 + 15) % 100}%`,
+            }}
+            animate={{
+              opacity: [0, 1, 0],
+              scale: [0, 1.3, 0],
+              rotate: [0, 180, 360],
+            }}
+            transition={{
+              duration: 3 + (i % 3),
+              repeat: Infinity,
+              delay: i * 0.3,
+            }}
+          >
+            <Star
+              size={8 + (i % 3) * 4}
+              className={
+                i % 2 === 0
+                  ? "text-purple-400 fill-purple-400"
+                  : "text-cyan-400 fill-cyan-400"
+              }
+            />
+          </motion.div>
+        ))}
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Botão Voltar */}
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -194,7 +197,6 @@ export default function TailorMade() {
           </motion.div>
         </div>
 
-        {/* Cabeçalho */}
         <div className="flex flex-col mb-12 text-center md:text-left">
           <motion.span
             initial={{ opacity: 0, y: -10 }}
@@ -255,7 +257,6 @@ export default function TailorMade() {
           </motion.div>
         </div>
 
-        {/* Grid de Sistemas */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {systems.map((system, index) => {
             const Icon = system.icon;
@@ -275,9 +276,8 @@ export default function TailorMade() {
                   borderColor: "rgba(168,85,247,0.6)",
                 }}
                 style={{ transformPerspective: 1000 }}
-                className="group relative flex flex-col bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-7 overflow-hidden transition-colors shadow-lg"
+                className="group relative flex flex-col bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-7 overflow-hidden transition-colors shadow-lg"
               >
-                {/* Borda superior animada */}
                 <motion.div
                   animate={{ x: ["-100%", "200%"] }}
                   transition={{
@@ -288,7 +288,6 @@ export default function TailorMade() {
                   className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
                 />
 
-                {/* Grid no hover */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-25 transition-opacity duration-500 pointer-events-none"
                   style={{
@@ -302,24 +301,24 @@ export default function TailorMade() {
                   }}
                 />
 
-                {/* Glow hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                {/* Ícone com glow cônico rotativo */}
                 <div className="relative mb-5 w-fit">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 8 + index,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"
-                    style={{
-                      background:
-                        "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-                    }}
-                  />
+                  {!isMobile && (
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{
+                        duration: 8 + index,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                      className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
+                      }}
+                    />
+                  )}
                   <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 group-hover:bg-black group-hover:border-purple-400 group-hover:text-cyan-400 transition-all duration-300">
                     <Icon size={26} />
                   </div>
@@ -365,7 +364,6 @@ export default function TailorMade() {
           })}
         </div>
 
-        {/* Bloco de diferenciais */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -380,7 +378,7 @@ export default function TailorMade() {
                 "0px 15px 40px -10px rgba(97, 34, 197, 0.5), 0px 0px 25px rgba(34, 211, 238, 0.2)",
               borderColor: "rgba(168,85,247,0.4)",
             }}
-            className="group relative bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden transition-colors"
+            className="group relative bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden transition-colors"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <h3 className="relative text-xl md:text-2xl font-bold mb-4">
@@ -413,7 +411,7 @@ export default function TailorMade() {
                 "0px 15px 40px -10px rgba(97, 34, 197, 0.5), 0px 0px 25px rgba(34, 211, 238, 0.2)",
               borderColor: "rgba(168,85,247,0.4)",
             }}
-            className="group relative bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden transition-colors"
+            className="group relative bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 overflow-hidden transition-colors"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 via-transparent to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
             <h3 className="relative text-xl md:text-2xl font-bold mb-4">
@@ -461,23 +459,22 @@ export default function TailorMade() {
           </motion.div>
         </motion.div>
 
-        {/* CTA final */}
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-16 md:mt-20 relative overflow-hidden bg-gradient-to-br from-purple-500/15 via-black/60 to-blue-600/15 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
+          className="mt-16 md:mt-20 relative overflow-hidden bg-gradient-to-br from-purple-500/15 via-black/60 to-blue-600/15 md:backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
         >
           <motion.div
             animate={{ x: [0, 30, 0], y: [0, -20, 0], scale: [1, 1.2, 1] }}
             transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
+            className="hidden md:block absolute -top-20 -left-20 w-64 h-64 rounded-full bg-purple-600/30 blur-[100px] pointer-events-none"
           />
           <motion.div
             animate={{ x: [0, -30, 0], y: [0, 20, 0], scale: [1, 1.2, 1] }}
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
+            className="hidden md:block absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"
           />
           <div
             className="absolute inset-0 opacity-15 pointer-events-none"
@@ -491,27 +488,30 @@ export default function TailorMade() {
                 "radial-gradient(ellipse at center, black 30%, transparent 70%)",
             }}
           />
-          {[...Array(10)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute pointer-events-none"
-              style={{
-                left: `${(i * 41 + 15) % 100}%`,
-                top: `${(i * 53 + 20) % 100}%`,
-              }}
-              animate={{ opacity: [0, 1, 0], scale: [0, 1.3, 0] }}
-              transition={{
-                duration: 2.5 + (i % 2),
-                repeat: Infinity,
-                delay: i * 0.3,
-              }}
-            >
-              <Sparkles
-                size={8 + (i % 3) * 4}
-                className={i % 2 === 0 ? "text-purple-400" : "text-cyan-400"}
-              />
-            </motion.div>
-          ))}
+
+          {!isMobile &&
+            [...Array(10)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute pointer-events-none"
+                style={{
+                  left: `${(i * 41 + 15) % 100}%`,
+                  top: `${(i * 53 + 20) % 100}%`,
+                }}
+                animate={{ opacity: [0, 1, 0], scale: [0, 1.3, 0] }}
+                transition={{
+                  duration: 2.5 + (i % 2),
+                  repeat: Infinity,
+                  delay: i * 0.3,
+                }}
+              >
+                <Sparkles
+                  size={8 + (i % 3) * 4}
+                  className={i % 2 === 0 ? "text-purple-400" : "text-cyan-400"}
+                />
+              </motion.div>
+            ))}
+
           <motion.div
             animate={{ x: ["-100%", "200%"] }}
             transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
@@ -524,15 +524,17 @@ export default function TailorMade() {
           />
 
           <div className="relative mb-2">
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-              className="absolute -inset-4 rounded-2xl opacity-50 blur-xl"
-              style={{
-                background:
-                  "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-              }}
-            />
+            {!isMobile && (
+              <motion.div
+                animate={{ rotate: 360 }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+                className="absolute -inset-4 rounded-2xl opacity-50 blur-xl"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
+                }}
+              />
+            )}
             <motion.div
               animate={{ y: [0, -6, 0], rotate: [0, 5, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
@@ -589,7 +591,6 @@ export default function TailorMade() {
           </a>
         </motion.div>
 
-        {/* Links cruzados */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { to: "/sites", label: "Ver também: Projetos Web" },

@@ -15,12 +15,12 @@ function Footer() {
       <motion.div
         animate={{ x: [0, 40, 0], y: [0, -20, 0], scale: [1, 1.15, 1] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
+        className="hidden md:absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
       />
       <motion.div
         animate={{ x: [0, -30, 0], y: [0, 25, 0], scale: [1, 1.2, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -bottom-20 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none"
+        className="hidden md:absolute -bottom-20 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none"
       />
 
       {/* Borda superior animada */}

@@ -68,3 +68,27 @@ p {
   outline: 2px solid rgba(251, 146, 60, 0.6);
   outline-offset: 2px;
 }
+
+/* Respeitar preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile: para de animar depois de 2 repetições (corta loops infinitos) */
+@media (max-width: 768px) {
+  /* Desativa animações de loop contínuo se você usar CSS animations */
+  /* Framer Motion não é afetado por isso, mas é bom ter */
+
+  /* Desativa blur pesado em mobile como fallback extra */
+  [class*="backdrop-blur-2xl"],
+  [class*="backdrop-blur-xl"] {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+  }
+}

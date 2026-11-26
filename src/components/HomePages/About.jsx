@@ -26,12 +26,12 @@ function About() {
         <motion.div
           animate={{ x: [0, 40, 0], y: [0, -20, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
+          className="hidden md:absolute -top-20 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, 25, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none"
+          className="hidden md:absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none"
         />
 
         {/* Borda superior animada */}
