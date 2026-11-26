@@ -1,13 +1,9 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  ExternalLink,
-  Code2,
-  MonitorSmartphone,
-} from "lucide-react";
+import { ArrowLeft, ExternalLink, Sparkles, Star, Globe } from "lucide-react";
 import SIGEP from "../assets/Websites/sigep.png";
 import RESOURCEFLOW from "../assets/Websites/resourceflow.png";
+import { Helmet } from "react-helmet-async";
 
 const projects = [
   {
@@ -42,35 +38,154 @@ const projects = [
 
 export default function Websites() {
   return (
-    <div className="min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans">
-      <div className="max-w-7xl mx-auto">
+    <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
+      <Helmet>
+        <title>WebSites</title>
+      </Helmet>
+      <div
+        className="fixed inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(168,85,247,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.15) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+          maskImage:
+            "radial-gradient(ellipse at center, black 20%, transparent 75%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse at center, black 20%, transparent 75%)",
+        }}
+      />
+      <motion.div
+        animate={{ x: [0, 50, 0], y: [0, -30, 0], scale: [1, 1.2, 1] }}
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+        className="fixed top-20 left-10 w-96 h-96 rounded-full bg-purple-600/20 blur-[130px] pointer-events-none"
+      />
+      <motion.div
+        animate={{ x: [0, -40, 0], y: [0, 40, 0], scale: [1, 1.15, 1] }}
+        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+        className="fixed bottom-20 right-10 w-[500px] h-[500px] rounded-full bg-cyan-500/15 blur-[150px] pointer-events-none"
+      />
+      {[...Array(12)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="fixed pointer-events-none"
+          style={{
+            left: `${(i * 43 + 7) % 100}%`,
+            top: `${(i * 61 + 15) % 100}%`,
+          }}
+          animate={{
+            opacity: [0, 1, 0],
+            scale: [0, 1.3, 0],
+            rotate: [0, 180, 360],
+          }}
+          transition={{
+            duration: 3 + (i % 3),
+            repeat: Infinity,
+            delay: i * 0.3,
+          }}
+        >
+          <Star
+            size={8 + (i % 3) * 4}
+            className={
+              i % 2 === 0
+                ? "text-purple-400 fill-purple-400"
+                : "text-cyan-400 fill-cyan-400"
+            }
+          />
+        </motion.div>
+      ))}
+
+      <div className="relative z-10 max-w-7xl mx-auto">
         {/* Botão Voltar */}
         <div className="mb-8">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/50 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 group cursor-pointer"
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            className="inline-block"
           >
-            <ArrowLeft
-              size={18}
-              className="group-hover:-translate-x-1 transition-transform"
-            />
-            Voltar para o início
-          </Link>
+            <Link
+              to="/"
+              className="group relative inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-purple-500/20 border border-white/10 hover:border-purple-500/60 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 cursor-pointer overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0)] hover:shadow-[0_0_25px_rgba(168,85,247,0.5)]"
+            >
+              <motion.div
+                animate={{ x: ["-100%", "250%"] }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/40 to-transparent"
+              />
+              <ArrowLeft
+                size={18}
+                className="relative group-hover:-translate-x-1 transition-transform"
+              />
+              <span className="relative">Voltar para o início</span>
+            </Link>
+          </motion.div>
         </div>
 
         {/* Cabeçalho */}
-        <div className="flex flex-col mb-10 text-center md:text-left">
-          <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-purple-400 uppercase mb-2">
-            Nosso Portfólio
-          </span>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
-            <span className="text-purple-500">&lt;</span> Projetos Web{" "}
-            <span className="text-purple-500">/&gt;</span>
+        <div className="flex flex-col mb-12 text-center md:text-left">
+          <motion.span
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-400 text-[11px] md:text-xs font-bold tracking-[0.25em] uppercase w-fit mx-auto md:mx-0 mb-3 overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)]"
+          >
+            <motion.div
+              animate={{ x: ["-100%", "200%"] }}
+              transition={{
+                duration: 2.4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/50 to-transparent"
+            />
+            <motion.span
+              animate={{ scale: [1, 1.4, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity }}
+              className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]"
+            />
+            <span className="relative">Nosso Portfólio</span>
+          </motion.span>
+
+          <h1 className="text-4xl md:text-6xl font-black tracking-tight">
+            <span className="text-purple-500 drop-shadow-[0_0_25px_rgba(168,85,247,0.9)]">
+              &lt;
+            </span>{" "}
+            <span className="bg-gradient-to-r from-white via-white to-gray-300 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+              Projetos Web
+            </span>{" "}
+            <span className="text-cyan-400 drop-shadow-[0_0_25px_rgba(34,211,238,0.9)]">
+              /&gt;
+            </span>
           </h1>
+
           <p className="text-gray-400 mt-4 max-w-2xl text-sm md:text-base">
             Conheça alguns dos sites e sistemas que já tiramos do papel.
-            Soluções modernas, rápidas e focadas em resultados.
+            Soluções modernas, rápidas e focadas em{" "}
+            <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+              resultados
+            </span>
+            .
           </p>
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3 }}
+            whileHover={{ scale: 1.03 }}
+            className="relative mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/15 to-cyan-500/15 border border-purple-500/40 text-purple-300 text-xs sm:text-sm font-medium w-fit mx-auto md:mx-0 overflow-hidden shadow-[0_0_25px_rgba(168,85,247,0.3)]"
+          >
+            <motion.div
+              animate={{ x: ["-100%", "250%"] }}
+              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+            />
+            <Globe size={16} className="relative text-cyan-400" />
+            <span className="relative">
+              Projetos reais, entregues e funcionando
+            </span>
+          </motion.div>
         </div>
 
         {/* Grid de Projetos */}
@@ -78,55 +193,115 @@ export default function Websites() {
           {projects.map((project, index) => (
             <motion.div
               key={project.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex flex-col bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-colors shadow-lg group"
+              whileHover={{
+                y: -10,
+                rotateX: 3,
+                rotateY: -3,
+                boxShadow:
+                  "0px 25px 60px -15px rgba(97, 34, 197, 0.7), 0px 0px 35px rgba(34, 211, 238, 0.3)",
+                borderColor: "rgba(168,85,247,0.6)",
+              }}
+              style={{ transformPerspective: 1000 }}
+              className="group relative flex flex-col bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
             >
-              {/* Imagem do Projeto */}
+              {/* Borda superior animada */}
+              <motion.div
+                animate={{ x: ["-100%", "200%"] }}
+                transition={{
+                  duration: 3 + index,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-20"
+              />
+              {/* Borda inferior animada */}
+              <motion.div
+                animate={{ x: ["200%", "-100%"] }}
+                transition={{
+                  duration: 4 + index,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+                className="absolute bottom-0 left-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-purple-400 to-transparent z-20"
+              />
+
+              {/* Glow no hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
+
+              {/* Imagem */}
               <div className="relative w-full aspect-video overflow-hidden bg-[#111]">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
+                {/* Badge flutuante */}
+                <motion.div
+                  animate={{ y: [-4, 4, -4] }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute top-3 right-3 z-20 flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold shadow-[0_0_20px_rgba(34,211,238,0.9)]"
+                >
+                  <Sparkles size={10} /> LIVE
+                </motion.div>
               </div>
 
-              {/* Informações */}
-              <div className="p-6 flex flex-col grow">
-                <h2 className="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
+              {/* Info */}
+              <div className="relative p-6 flex flex-col grow">
+                <h2 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 group-hover:bg-clip-text transition-all duration-300">
                   {project.title}
                 </h2>
                 <p className="text-sm text-gray-400 mb-4 grow">
                   {project.description}
                 </p>
 
-                {/* Tags de Tecnologia */}
                 <div className="flex flex-wrap gap-2 mb-6">
                   {project.techs.map((tech) => (
-                    <span
+                    <motion.span
                       key={tech}
-                      className="px-2.5 py-1 text-xs font-medium bg-white/5 border border-white/10 rounded-md text-gray-300"
+                      whileHover={{ y: -2, scale: 1.05 }}
+                      className="px-2.5 py-1 text-xs font-medium bg-white/5 border border-white/10 rounded-md text-gray-300 hover:border-purple-500/40 hover:bg-purple-500/10 transition-colors cursor-default"
                     >
                       {tech}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
 
-                {/* Botão de Acessar Site */}
-                <a
+                <motion.a
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-auto inline-flex items-center justify-between w-full px-4 py-3 bg-purple-500/10 hover:bg-purple-500 text-purple-400 hover:text-black border border-purple-500/30 rounded-xl text-sm font-bold transition-all duration-300 group/btn"
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow:
+                      "0px 0px 30px rgba(97, 34, 197, 0.6), 0px 0px 20px rgba(34, 211, 238, 0.3)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  className="relative mt-auto inline-flex items-center justify-between w-full px-4 py-3 bg-gradient-to-r from-purple-500/15 to-cyan-500/15 hover:from-purple-500 hover:to-cyan-500 text-white border border-purple-500/40 rounded-xl text-sm font-bold transition-all duration-300 group/btn overflow-hidden"
                 >
-                  <span>Visitar o site</span>
+                  <motion.div
+                    animate={{ x: ["-100%", "250%"] }}
+                    transition={{
+                      duration: 2.4,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                    className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                  />
+                  <span className="relative">Visitar o site</span>
                   <ExternalLink
                     size={18}
-                    className="group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"
+                    className="relative group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"
                   />
-                </a>
+                </motion.a>
               </div>
             </motion.div>
           ))}

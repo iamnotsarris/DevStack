@@ -1,4 +1,5 @@
 import { ShaderGradientCanvas, ShaderGradient } from "shadergradient";
+import { Helmet } from "react-helmet-async";
 import Navbar from "../components/HomePages/Navbar.jsx";
 import Hero from "../components/HomePages/Hero.jsx";
 import TechMarquee from "../components/HomePages/TechMarquee.jsx";
@@ -15,6 +16,9 @@ import ScrollToTopButton from "../components/HomePages/ScrollToTopButton.jsx";
 function Home() {
   return (
     <div className="relative w-full min-h-screen bg-black text-white font-sans overflow-x-hidden">
+      <Helmet>
+        <title>Leading Page</title>
+      </Helmet>
       {/* Fundo fixo com shader gradient */}
       <div className="fixed top-0 left-0 w-full h-full z-0 pointer-events-none">
         <ShaderGradientCanvas
