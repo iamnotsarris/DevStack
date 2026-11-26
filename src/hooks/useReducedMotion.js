@@ -13,3 +13,5 @@ export function useReducedMotion() {
 
   return reduced;
 }
+
+export default useReducedMotion;

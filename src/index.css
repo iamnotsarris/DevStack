@@ -8,35 +8,51 @@
   --void-800: #0a0714;
   --void-700: #120b22;
 
-  /* Horizonte de eventos */
-  --violet-glow: #fb923c;
-  --indigo-glow: #fb923c;
-  --cyan-glow: #22d3ee;
+  /* Roxo (identidade) */
+  --violet-glow: #a855f7;
+  --violet-light: #c084fc;
+  --violet-deep: #6366f1;
+  --violet-rgb: 168, 85, 247;
+  --violet-brand-rgb: 97, 34, 197;
 
-  /* Disco de acreção */
-  --amber-glow: #fb923c;
-  --rose-glow: #f472b6;
+  /* Ciano (ação) */
+  --cyan-glow: #22d3ee;
+  --cyan-deep: #06b6d4;
+  --cyan-rgb: 34, 211, 238;
 
   /* Texto */
   --text-primary: #f5f3ff;
   --text-muted: #a5a1c2;
 }
 
+/* ============================================================ */
+/* BASE                                                          */
+/* ============================================================ */
+
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-family: "Space Grotesk", sans-serif;
   background-color: #000;
+  color: var(--text-primary);
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 p {
   color: white;
 }
 
+/* ============================================================ */
+/* SELEÇÃO / SCROLLBAR / FOCO                                    */
+/* ============================================================ */
+
 ::selection {
-  background-color: rgba(251, 146, 60, 0.4);
+  background-color: rgba(var(--violet-rgb), 0.45);
   color: #fff;
 }
 
@@ -50,26 +66,46 @@ p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(251, 146, 60, 0.45);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--violet-rgb), 0.6),
+    rgba(var(--cyan-rgb), 0.6)
+  );
   border-radius: 999px;
   border: 2px solid #000;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(251, 146, 60, 0.7);
+  background: linear-gradient(
+    180deg,
+    rgba(var(--violet-rgb), 0.9),
+    rgba(var(--cyan-rgb), 0.9)
+  );
 }
 
 * {
-  scrollbar-color: rgba(251, 146, 60, 0.45) #000;
+  scrollbar-color: rgba(var(--violet-rgb), 0.5) #000;
   scrollbar-width: thin;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(251, 146, 60, 0.6);
+  outline: 2px solid rgba(var(--violet-rgb), 0.75);
   outline-offset: 2px;
 }
 
-/* Respeitar preferência de movimento reduzido */
+/* ============================================================ */
+/* PERFORMANCE — pular renderização de seções fora da tela       */
+/* ============================================================ */
+
+section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 500px;
+}
+
+/* ============================================================ */
+/* ACESSIBILIDADE — respeitar "prefers-reduced-motion"           */
+/* ============================================================ */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -77,18 +113,36 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-/* Mobile: para de animar depois de 2 repetições (corta loops infinitos) */
-@media (max-width: 768px) {
-  /* Desativa animações de loop contínuo se você usar CSS animations */
-  /* Framer Motion não é afetado por isso, mas é bom ter */
+/* ============================================================ */
+/* MOBILE — reduzir custos de GPU                                */
+/* ============================================================ */
 
-  /* Desativa blur pesado em mobile como fallback extra */
+@media (max-width: 768px) {
+  /* Fallback: força blur leve em qualquer backdrop-blur pesado */
   [class*="backdrop-blur-2xl"],
-  [class*="backdrop-blur-xl"] {
+  [class*="backdrop-blur-xl"],
+  [class*="backdrop-blur-md"] {
     backdrop-filter: blur(4px) !important;
     -webkit-backdrop-filter: blur(4px) !important;
+  }
+
+  /* Desativa drop-shadows gigantes (caro de rasterizar) */
+  [class*="drop-shadow-[0_0_"] {
+    filter: none !important;
+  }
+}
+
+/* ============================================================ */
+/* MOBILE — reduzir ainda mais em aparelhos fracos               */
+/* ============================================================ */
+
+@media (max-width: 480px) {
+  /* Reduz scrollbar a quase invisível em telas pequenas */
+  ::-webkit-scrollbar {
+    width: 4px;
   }
 }
