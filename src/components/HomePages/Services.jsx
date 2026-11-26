@@ -45,20 +45,20 @@ function Services() {
                 variants={staggerItem}
                 whileHover={{
                   y: -8,
-                  boxShadow: "0px 10px 40px -10px rgba(251, 146, 60, 0.3)",
+                  boxShadow: "0px 10px 40px -10px rgba(97, 34, 197, 0.3)",
                 }}
-                className="group relative flex flex-col h-full overflow-hidden bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 no-underline text-inherit cursor-pointer transition-all duration-300 hover:border-amber-500/50 hover:bg-black/60"
+                className="group relative flex flex-col h-full overflow-hidden bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 no-underline text-inherit cursor-pointer transition-all duration-300 hover:border-white/30 hover:bg-black/60"
               >
                 {/* Efeito de brilho no fundo ao passar o mouse */}
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/0 via-amber-500/0 to-amber-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/0 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 {/* Ícone animado */}
-                <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-6 text-amber-400 group-hover:scale-110 group-hover:bg-amber-500/20 group-hover:border-amber-500/40 transition-all duration-300 shadow-[0_0_15px_rgba(251,146,60,0)] group-hover:shadow-[0_0_20px_rgba(251,146,60,0.2)]">
+                <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center mb-6 text-purple-400 group-hover:scale-110 group-hover:bg-purple-500/20 group-hover:border-purple-500/50 transition-all duration-300 shadow-[0_0_15px_rgba(97,34,197,0)] group-hover:shadow-[0_0_20px_rgba(97,34,197,0.4)]">
                   <Icon size={26} />
                 </div>
 
                 {/* Conteúdo */}
-                <h3 className="relative text-lg md:text-xl font-bold mb-2 md:mb-3 text-white group-hover:text-amber-400 transition-colors">
+                <h3 className="relative text-lg md:text-xl font-bold mb-2 md:mb-3 text-white group-hover:text-purple-400 transition-colors">
                   {service.title}
                 </h3>
                 <p className="relative text-sm md:text-base text-gray-400 leading-relaxed mb-6 flex-grow">
@@ -66,7 +66,7 @@ function Services() {
                 </p>
 
                 {/* Rodapé indicando que é clicável */}
-                <div className="relative mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-sm font-bold text-amber-500/70 group-hover:text-amber-400 transition-colors">
+                <div className="relative mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-sm font-bold text-purple-500/70 group-hover:text-purple-400 transition-colors">
                   <span>Acessar serviço</span>
                   <ArrowRight
                     size={18}

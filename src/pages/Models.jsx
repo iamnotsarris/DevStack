@@ -67,13 +67,13 @@ const models = [
 
 export default function Models3D() {
   return (
-    <div className="min-h-screen bg-[#05030a] text-[#f5f3ff] p-4 sm:p-6 md:p-10 font-sans">
+    <div className="min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* Botão Voltar */}
         <div className="mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-500/50 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/50 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 group cursor-pointer"
           >
             <ArrowLeft
               size={18}
@@ -85,12 +85,12 @@ export default function Models3D() {
 
         {/* Cabeçalho da Página */}
         <div className="flex flex-col mb-10 text-center md:text-left">
-          <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-amber-400 uppercase mb-2">
+          <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-purple-400 uppercase mb-2">
             Portfólio Interativo
           </span>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
-            <span className="text-amber-500">&lt;</span> Modelos 3D{" "}
-            <span className="text-amber-500">/&gt;</span>
+            <span className="text-purple-500">&lt;</span> Modelos 3D{" "}
+            <span className="text-purple-500">/&gt;</span>
           </h1>
           <p className="text-gray-400 mt-4 max-w-2xl text-sm md:text-base">
             Explore nossos projetos em 3D. Arraste, rotacione e dê zoom para ver
@@ -102,7 +102,7 @@ export default function Models3D() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
-            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-medium w-fit mx-auto md:mx-0 shadow-[0_0_15px_rgba(251,146,60,0.1)]"
+            className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-xs sm:text-sm font-medium w-fit mx-auto md:mx-0 shadow-[0_0_15px_rgba(97,34,197,0.15)]"
           >
             <Sparkles size={16} />
             <span>Também imprimimos modelos personalizados sob demanda</span>
@@ -117,7 +117,7 @@ export default function Models3D() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col bg-[#0a0714]/80 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-colors shadow-lg group"
+              className="flex flex-col bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-colors shadow-lg group"
             >
               {/* Container do Iframe do Sketchfab */}
               <LazySketchfab modelUrl={model.url} title={model.title} />
@@ -126,7 +126,7 @@ export default function Models3D() {
               <div className="p-5 flex flex-col grow">
                 {" "}
                 {/* flex-grow trocado por grow */}
-                <h2 className="text-lg font-bold text-white mb-1 group-hover:text-amber-400 transition-colors">
+                <h2 className="text-lg font-bold text-white mb-1 group-hover:text-purple-400 transition-colors">
                   {model.title}
                 </h2>
                 <p className="text-sm text-gray-400">{model.description}</p>
@@ -140,12 +140,12 @@ export default function Models3D() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="mt-20 relative overflow-hidden bg-linear-to-br from-amber-500/10 via-[#0a0714]/80 to-orange-600/10 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
+          className="mt-20 relative overflow-hidden bg-linear-to-br from-purple-500/10 via-black/50 to-blue-600/10 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-10 md:p-14 text-center flex flex-col items-center gap-5 group"
         >
           {/* Efeito de brilho no hover */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(251,146,60,0.15)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(97,34,197,0.2)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-          <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 mb-2 shadow-[0_0_20px_rgba(251,146,60,0.15)]">
+          <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-2 shadow-[0_0_20px_rgba(97,34,197,0.2)]">
             <UploadCloud size={32} className="md:w-10 md:h-10" />
           </div>
 
@@ -168,10 +168,10 @@ export default function Models3D() {
             <motion.button
               whileHover={{
                 scale: 1.05,
-                boxShadow: "0px 0px 25px rgba(251, 146, 60, 0.55)",
+                boxShadow: "0px 0px 25px rgba(97, 34, 197, 0.4)",
               }}
               whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 px-8 py-4 bg-amber-500 text-black text-base font-bold rounded-full shadow-[0_0_15px_rgba(251,146,60,0.5)] hover:bg-amber-400 transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-8 py-4 bg-purple-500 text-black text-base font-bold rounded-full shadow-[0_0_15px_rgba(97,34,197,0.4)] hover:bg-purple-400 transition-colors cursor-pointer"
             >
               <MessageCircle size={20} />
               Enviar meu modelo

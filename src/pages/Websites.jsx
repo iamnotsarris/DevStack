@@ -42,13 +42,13 @@ const projects = [
 
 export default function Websites() {
   return (
-    <div className="min-h-screen bg-[#05030a] text-[#f5f3ff] p-4 sm:p-6 md:p-10 font-sans">
+    <div className="min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans">
       <div className="max-w-7xl mx-auto">
         {/* Botão Voltar */}
         <div className="mb-8">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-amber-500/50 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 group cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-purple-500/50 rounded-full text-sm font-medium text-gray-300 hover:text-white transition-all duration-300 group cursor-pointer"
           >
             <ArrowLeft
               size={18}
@@ -60,12 +60,12 @@ export default function Websites() {
 
         {/* Cabeçalho */}
         <div className="flex flex-col mb-10 text-center md:text-left">
-          <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-amber-400 uppercase mb-2">
+          <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-purple-400 uppercase mb-2">
             Nosso Portfólio
           </span>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight">
-            <span className="text-amber-500">&lt;</span> Projetos Web{" "}
-            <span className="text-amber-500">/&gt;</span>
+            <span className="text-purple-500">&lt;</span> Projetos Web{" "}
+            <span className="text-purple-500">/&gt;</span>
           </h1>
           <p className="text-gray-400 mt-4 max-w-2xl text-sm md:text-base">
             Conheça alguns dos sites e sistemas que já tiramos do papel.
@@ -81,7 +81,7 @@ export default function Websites() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="flex flex-col bg-[#0a0714]/80 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-amber-500/40 transition-colors shadow-lg group"
+              className="flex flex-col bg-black/50 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:border-purple-500/40 transition-colors shadow-lg group"
             >
               {/* Imagem do Projeto */}
               <div className="relative w-full aspect-video overflow-hidden bg-[#111]">
@@ -90,12 +90,12 @@ export default function Websites() {
                   alt={project.title}
                   className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0714] to-transparent opacity-80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80" />
               </div>
 
               {/* Informações */}
               <div className="p-6 flex flex-col grow">
-                <h2 className="text-xl font-bold text-white mb-2 group-hover:text-amber-400 transition-colors">
+                <h2 className="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">
                   {project.title}
                 </h2>
                 <p className="text-sm text-gray-400 mb-4 grow">
@@ -119,7 +119,7 @@ export default function Websites() {
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-auto inline-flex items-center justify-between w-full px-4 py-3 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-black border border-amber-500/30 rounded-xl text-sm font-bold transition-all duration-300 group/btn"
+                  className="mt-auto inline-flex items-center justify-between w-full px-4 py-3 bg-purple-500/10 hover:bg-purple-500 text-purple-400 hover:text-black border border-purple-500/30 rounded-xl text-sm font-bold transition-all duration-300 group/btn"
                 >
                   <span>Visitar o site</span>
                   <ExternalLink

@@ -13,13 +13,13 @@ function SectionHeading({ kicker, title, align = "center", className = "" }) {
       className={`flex flex-col gap-3 mb-8 md:mb-12 ${alignClasses} ${className}`}
     >
       {kicker && (
-        <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-amber-400 uppercase">
+        <span className="text-[11px] md:text-xs font-bold tracking-[0.25em] text-purple-400 uppercase">
           {kicker}
         </span>
       )}
       <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-        <span className="text-amber-500">&lt;</span> {title}{" "}
-        <span className="text-amber-500">/&gt;</span>
+        <span className="text-purple-500">&lt;</span> {title}{" "}
+        <span className="text-purple-500">/&gt;</span>
       </h2>
     </motion.div>
   );

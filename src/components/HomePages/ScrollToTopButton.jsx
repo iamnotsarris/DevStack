@@ -24,7 +24,7 @@ function ScrollToTopButton() {
           whileTap={{ scale: 0.9 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Voltar ao topo"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 md:w-12 md:h-12 rounded-full bg-amber-500 text-black flex items-center justify-center shadow-[0_0_20px_rgba(251,146,60,0.55)] hover:bg-amber-400 transition-colors cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 w-11 h-11 md:w-12 md:h-12 rounded-full bg-purple-500 text-black flex items-center justify-center shadow-[0_0_20px_rgba(97,34,197,0.4)] hover:bg-purple-400 transition-colors cursor-pointer"
         >
           <ArrowUp size={20} />
         </motion.button>
