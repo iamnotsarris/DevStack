@@ -1,6 +1,6 @@
 import joaoImg from "../assets/team/Joao.jpg";
 import victorImg from "../assets/team/victor.jpg";
-import PedroLucas from "../assets/team/PedroLucas.jpeg";
+import PedroLucas from "../assets/team/PedroLucas.jpg";
 import James from "../assets/team/James.jpg";
 
 export const whatsappLink =
