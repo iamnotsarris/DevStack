@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Sparkles, Star, Globe } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import useMobile from "../hooks/useIsMobile.js";
 import SIGEP from "../assets/Websites/sigep.png";
 import RESOURCEFLOW from "../assets/Websites/resourceflow.png";
 import LEADINGPAGE from "../assets/Websites/LeadingPage.png";
-import { Helmet } from "react-helmet-async";
-import useMobile from "../hooks/useIsMobile.js";
+import VITTA from "../assets/Websites/Vitta.png";
+import AGROGESTOR from "../assets/Websites/AgroGestor.png";
 
 const projects = [
   {
@@ -33,7 +35,23 @@ const projects = [
       "Página de captura de leads focada em alta conversão e performance.",
     techs: ["React", "Framer Motion", "Tailwind"],
     image: LEADINGPAGE,
-    url: "https://iamnotsarris.github.io/RETOMA/",
+    url: "https://devstack26tech-design.github.io/retoma/",
+  },
+  {
+    id: 4,
+    title: "Página para loja",
+    description: "Página inteiramente dedicadas para lojas para lojas.",
+    techs: ["React", "Framer Motion", "Tailwind"],
+    image: VITTA,
+    url: "https://devstack26tech-design.github.io/vitta/",
+  },
+  {
+    id: 5,
+    title: "AgroGestor",
+    description: "Software de Gestão de produtos de casa de ração.",
+    techs: ["React", "Framer Motion", "Tailwind"],
+    image: AGROGESTOR,
+    url: "https://devstack26tech-design.github.io/vitta/",
   },
 ];
 
