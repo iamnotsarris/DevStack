@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Sparkles, Star, Globe } from "lucide-react";
 import SIGEP from "../assets/Websites/sigep.png";
 import RESOURCEFLOW from "../assets/Websites/resourceflow.png";
+import LEADINGPAGE from "../assets/Websites/LeadingPage.png";
 import { Helmet } from "react-helmet-async";
 import useMobile from "../hooks/useIsMobile.js";
 
@@ -31,9 +32,8 @@ const projects = [
     description:
       "Página de captura de leads focada em alta conversão e performance.",
     techs: ["React", "Framer Motion", "Tailwind"],
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
-    url: "https://exemplo.com",
+    image: LEADINGPAGE,
+    url: "https://iamnotsarris.github.io/RETOMA/",
   },
 ];
 
