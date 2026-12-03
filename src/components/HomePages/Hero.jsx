@@ -1,11 +1,16 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
+  ArrowUpRight,
+  CheckCircle2,
+  Cpu,
+  Layers,
   MessageCircle,
   Sparkles,
+  Terminal,
+  Workflow,
   Zap,
-  Cpu,
-  Star,
 } from "lucide-react";
 import heroImg from "../../assets/logo.png";
 import { whatsappLink } from "../../data/content.js";
@@ -13,314 +18,405 @@ import { fadeUpVariant } from "../../lib/animations";
 import { scrollToId } from "../../lib/scrollTo";
 import useMobile from "../../hooks/useIsMobile.js";
 
+const CAPABILITIES = [
+  { label: "Scripts Automatizados", icon: Terminal },
+  { label: "Sistemas Inteligentes", icon: Cpu },
+  { label: "Integração de APIs", icon: Workflow },
+  { label: "Soluções Sob Medida", icon: Layers },
+];
+
+const TERMINAL_TABS = {
+  automacao: {
+    file: "devstack — zsh",
+    command: "npx create-devstack@latest --prod",
+    logs: [
+      "Automação de fluxos configurada",
+      "Sensores & dispositivos IoT conectados",
+      "APIs e webhooks sincronizados",
+      "Infraestrutura sob medida ativa",
+    ],
+    output: '"Oferecemos o melhor serviço da região"',
+    latency: "12ms",
+  },
+  iot: {
+    file: "edge-node — python3",
+    command: "python3 monitor_edge.py --cluster=local",
+    logs: [
+      "Telemetria em tempo real iniciada",
+      "Controladores embarcados online",
+      "Alertas inteligentes habilitados",
+      "Dashboard operacional sincronizado",
+    ],
+    output: '"Operação autônoma 24/7 em execução"',
+    latency: "8ms",
+  },
+};
+
 function Hero() {
   const isMobile = useMobile();
+  const [activeTab, setActiveTab] = useState("automacao");
+  const currentTerminal = TERMINAL_TABS[activeTab];
 
   return (
     <section
       id="home"
-      className="relative flex items-center justify-center min-h-screen p-4 md:p-6 w-full overflow-hidden"
+      className="relative flex flex-col justify-between min-h-[calc(100vh-6.5rem)] px-4 sm:px-8 lg:px-14 py-10 md:py-14 w-full overflow-hidden"
     >
-      {/* Grid animado de fundo */}
+      {/* Grid arquitetônico com máscara radial */}
       <div
-        className="absolute inset-0 opacity-25 pointer-events-none"
+        className="absolute inset-0 opacity-30 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(168,85,247,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.18) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
+            "linear-gradient(rgba(168,85,247,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.14) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
           maskImage:
-            "radial-gradient(ellipse at center, black 25%, transparent 75%)",
+            "radial-gradient(ellipse 75% 65% at 50% 45%, black 30%, transparent 80%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse at center, black 25%, transparent 75%)",
+            "radial-gradient(ellipse 75% 65% at 50% 45%, black 30%, transparent 80%)",
         }}
       />
 
-      {/* Orbs — só desktop */}
-      <motion.div
-        animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden md:absolute top-10 left-10 w-72 h-72 rounded-full bg-purple-600/25 blur-[100px] pointer-events-none"
-      />
-      <motion.div
-        animate={{ y: [0, 30, 0], x: [0, -20, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden md:absolute bottom-10 right-10 w-96 h-96 rounded-full bg-cyan-500/25 blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
-        transition={{ duration: 6, repeat: Infinity }}
-        className="hidden md:absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue-600/15 blur-[150px] pointer-events-none"
+      {/* Luz de palco superior */}
+      <div
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[340px] rounded-full opacity-35 blur-[120px] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(168,85,247,0.65) 0%, rgba(34,211,238,0.35) 55%, transparent 100%)",
+        }}
       />
 
-      {/* Sparkles — só desktop */}
-      {!isMobile &&
-        [...Array(18)].map((_, i) => (
+      {/* Auras ambientais (Desktop) */}
+      {!isMobile && (
+        <>
           <motion.div
-            key={i}
-            className="absolute pointer-events-none"
-            style={{
-              left: `${(i * 37 + 7) % 100}%`,
-              top: `${(i * 53 + 11) % 100}%`,
-            }}
-            animate={{
-              opacity: [0, 1, 0],
-              scale: [0, 1.2, 0],
-              rotate: [0, 180, 360],
-            }}
-            transition={{
-              duration: 3 + (i % 3),
-              repeat: Infinity,
-              delay: i * 0.25,
-              ease: "easeInOut",
-            }}
-          >
-            <Star
-              size={6 + (i % 3) * 3}
-              className={
-                i % 2 === 0
-                  ? "text-cyan-400 fill-cyan-400"
-                  : "text-purple-400 fill-purple-400"
-              }
-            />
-          </motion.div>
-        ))}
+            animate={{ y: [0, -25, 0], x: [0, 18, 0] }}
+            transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute top-12 left-8 w-72 h-72 rounded-full bg-purple-600/20 blur-[110px] pointer-events-none"
+          />
+          <motion.div
+            animate={{ y: [0, 25, 0], x: [0, -18, 0] }}
+            transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute bottom-12 right-8 w-80 h-80 rounded-full bg-cyan-500/20 blur-[120px] pointer-events-none"
+          />
+        </>
+      )}
 
-      {/* Linhas de glow topo / base */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-80" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-80" />
+      {/* Linhas de brilho nas extremidades */}
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-purple-400/70 to-transparent" />
+      <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
 
+      {/* Conteúdo Principal */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={fadeUpVariant}
-        className="relative z-10 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12 p-4 sm:p-6 md:p-10 text-white w-full"
+        className="relative z-10 my-auto flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-14 text-white w-full"
       >
-        {/* ---------- TERMINAL ---------- */}
-        <div className="w-full max-w-[20rem] sm:max-w-md lg:max-w-lg xl:max-w-xl flex justify-center mt-6 lg:mt-0 relative">
-          {/* Glow cônico rotativo — só desktop */}
-          {!isMobile && (
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-              className="absolute -inset-8 rounded-[2rem] opacity-40 blur-3xl pointer-events-none"
-              style={{
-                background:
-                  "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-              }}
-            />
-          )}
-
+        {/* ---------- COLUNA ESQUERDA: IDENTIDADE & CTA ---------- */}
+        <div className="flex flex-col gap-6 md:gap-7 max-w-xl w-full text-center lg:text-left items-center lg:items-start">
+          {/* Badge de status */}
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-            whileHover={{ y: -6, rotateX: 2, rotateY: -2 }}
-            style={{ transformPerspective: 1000 }}
-            className="relative w-full rounded-2xl overflow-hidden border border-purple-500/40 bg-black/80 md:backdrop-blur-xl shadow-[0_0_60px_-15px_rgba(97,34,197,0.7),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
-          >
-            <motion.div
-              animate={{ x: ["-100%", "200%"] }}
-              transition={{ duration: 2.8, repeat: Infinity, ease: "linear" }}
-              className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
-            />
-            <motion.div
-              animate={{ x: ["200%", "-100%"] }}
-              transition={{ duration: 3.5, repeat: Infinity, ease: "linear" }}
-              className="absolute bottom-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-purple-400 to-transparent"
-            />
-
-            <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 bg-gradient-to-r from-purple-500/15 via-transparent to-cyan-500/15">
-              <span className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.9)]" />
-              <span className="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.9)]" />
-              <span className="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.9)]" />
-              <span className="ml-3 text-xs text-gray-400 font-mono tracking-tight flex-1">
-                devstack — zsh
-              </span>
-              <motion.div
-                animate={{ opacity: [0.4, 1, 0.4] }}
-                transition={{ duration: 1.6, repeat: Infinity }}
-              >
-                <Zap size={12} className="text-purple-400" />
-              </motion.div>
-            </div>
-
-            <div className="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed">
-              <p className="text-purple-400">
-                <span className="text-gray-500">$</span> npx
-                create-devstack@latest
-              </p>
-              <p className="text-gray-400 mt-1">
-                <span className="text-green-400">✔</span> Automação configurada
-              </p>
-              <p className="text-gray-400">
-                <span className="text-green-400">✔</span> IoT conectado
-              </p>
-              <p className="text-gray-400">
-                <span className="text-green-400">✔</span> APIs integradas
-              </p>
-              <p className="text-gray-400">
-                <span className="text-green-400">✔</span> Soluções sob medida
-              </p>
-
-              <p className="text-purple-400 mt-3">
-                <span className="text-gray-500">$</span> print(
-                <span className="text-cyan-300">
-                  &quot;Oferecemos o melhor serviço da região&quot;
-                </span>
-                )
-                <span className="inline-block w-2 h-4 bg-purple-400 ml-1 align-middle animate-pulse" />
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            animate={{ y: [-6, 6, -6], rotate: [-2, 2, -2] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -top-3 -right-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-500 text-black text-[10px] font-bold shadow-[0_0_25px_rgba(168,85,247,0.9)] whitespace-nowrap"
-          >
-            <Zap size={10} fill="black" /> +200% produtividade
-          </motion.div>
-          <motion.div
-            animate={{ y: [6, -6, 6], rotate: [2, -2, 2] }}
-            transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute -bottom-3 -left-3 z-20 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500 text-black text-[10px] font-bold shadow-[0_0_25px_rgba(34,211,238,0.9)] whitespace-nowrap"
-          >
-            <Cpu size={10} /> +50 automações
-          </motion.div>
-        </div>
-
-        {/* ---------- TEXTO ---------- */}
-        <div className="flex flex-col gap-6 md:gap-8 max-w-xl w-full text-center lg:text-left items-center lg:items-start">
-          <motion.span
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            whileHover={{ scale: 1.05 }}
-            className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-400 text-xs md:text-sm font-bold tracking-wide overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.25)]"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/15 backdrop-blur-md text-xs sm:text-sm font-semibold tracking-wide overflow-hidden shadow-[0_0_25px_rgba(168,85,247,0.2)]"
           >
             <motion.div
-              animate={{ x: ["-100%", "200%"] }}
+              animate={{ x: ["-120%", "240%"] }}
               transition={{
-                duration: 2.2,
+                duration: 2.8,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/40 to-transparent"
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/30 to-transparent"
             />
-            <Sparkles size={14} className="relative" />
-            <span className="relative">Automação • IoT • Web</span>
-          </motion.span>
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+            </span>
+            <Sparkles size={14} className="relative text-purple-400" />
+            <span className="relative text-zinc-200">
+              Automação <span className="text-purple-400">•</span> IoT{" "}
+              <span className="text-cyan-400">•</span> Web
+            </span>
+          </motion.div>
 
-          <div className="relative flex flex-col sm:flex-row items-center gap-4 md:gap-6">
+          {/* Logo + Título */}
+          <div className="flex flex-col sm:flex-row items-center gap-4 md:gap-5">
             <motion.div
-              animate={{
-                y: [0, -15, 0],
-                rotate: [0, 12, -12, 0],
-                scale: [1, 1.08, 1],
+              animate={{ y: [0, -7, 0] }}
+              transition={{
+                duration: 4.5,
+                repeat: Infinity,
+                ease: "easeInOut",
               }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="relative"
+              className="relative flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-white/10 to-white/[0.02] border border-white/15 backdrop-blur-xl shadow-[0_0_40px_-5px_rgba(168,85,247,0.55),inset_0_1px_0_rgba(255,255,255,0.2)] shrink-0"
             >
-              <div className="absolute inset-0 blur-2xl bg-purple-500/70 rounded-full" />
-              <div className="absolute inset-0 blur-xl bg-cyan-500/40 rounded-full" />
+              <div className="absolute inset-1 rounded-xl bg-gradient-to-tr from-purple-500/20 to-cyan-400/20 blur-md" />
               <img
                 src={heroImg}
                 alt="Ícone DevStack"
-                className="relative w-12 sm:w-16 md:w-20 drop-shadow-[0_0_30px_rgba(168,85,247,1)]"
+                className="relative w-10 sm:w-12 md:w-14 object-contain drop-shadow-[0_0_20px_rgba(168,85,247,0.9)]"
               />
             </motion.div>
-            <h1 className="relative text-4xl sm:text-5xl md:text-7xl font-black shrink-0 tracking-tighter leading-none">
-              <span className="text-white drop-shadow-[0_0_30px_rgba(255,255,255,0.35)]">
+
+            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tighter leading-none select-none">
+              <span className="text-white drop-shadow-[0_2px_24px_rgba(255,255,255,0.25)]">
                 &lt;Dev
               </span>
-              <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(168,85,247,0.9)]">
+              <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(168,85,247,0.65)]">
                 Stack
               </span>
-              <span className="text-cyan-400 drop-shadow-[0_0_30px_rgba(34,211,238,0.9)]">
+              <span className="text-cyan-400 drop-shadow-[0_0_24px_rgba(34,211,238,0.7)]">
                 /&gt;
               </span>
             </h1>
           </div>
 
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold leading-snug">
-            Automatize o seu{" "}
-            <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
-              dia a dia
-            </span>{" "}
-            com o nosso serviço.
-          </p>
+          {/* Subtítulo */}
+          <div className="space-y-2.5">
+            <p className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight text-white">
+              Automatize o seu{" "}
+              <span className="bg-gradient-to-r from-purple-400 via-fuchsia-300 to-cyan-300 bg-clip-text text-transparent">
+                dia a dia
+              </span>{" "}
+              com engenharia de ponta.
+            </p>
+            <p className="text-sm sm:text-base text-zinc-400 leading-relaxed max-w-lg">
+              Conectamos software sob medida, integrações inteligentes e
+              dispositivos IoT para eliminar tarefas repetitivas e escalar sua
+              operação.
+            </p>
+          </div>
 
-          <ul className="flex flex-wrap justify-center lg:justify-start gap-3 md:gap-4 text-xs sm:text-sm font-medium opacity-90 border-t-2 lg:border-t-0 lg:border-l-2 border-purple-500 pt-4 lg:pt-0 lg:pl-6">
-            <motion.li whileHover={{ x: 5 }} className="cursor-default">
-              Scripts Automatizados
-            </motion.li>
-            <motion.li whileHover={{ x: 5 }} className="cursor-default">
-              Sistemas Inteligentes
-            </motion.li>
-            <motion.li whileHover={{ x: 5 }} className="cursor-default">
-              Integração de APIs
-            </motion.li>
-            <motion.li whileHover={{ x: 5 }} className="cursor-default">
-              Soluções Sob Medida
-            </motion.li>
+          {/* Grid de Especialidades */}
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-lg">
+            {CAPABILITIES.map(({ label, icon: Icon }) => (
+              <motion.li
+                key={label}
+                whileHover={{ y: -2 }}
+                className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 hover:border-purple-400/40 transition-colors text-xs sm:text-sm font-medium text-zinc-200"
+              >
+                <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-purple-500/15 text-cyan-400 border border-purple-400/20 shrink-0">
+                  <Icon size={13} />
+                </span>
+                <span>{label}</span>
+              </motion.li>
+            ))}
           </ul>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
+          {/* Botões de Ação */}
+          <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto pt-1">
             <a
               href={whatsappLink}
-              className="decoration-0 cursor-pointer"
+              className="w-full sm:w-auto decoration-0"
               target="_blank"
               rel="noreferrer external"
             >
               <motion.button
                 whileHover={{
-                  scale: 1.06,
-                  boxShadow: "0px 0px 45px rgba(34, 211, 238, 0.8)",
+                  scale: 1.03,
+                  boxShadow: "0px 0px 40px rgba(34, 211, 238, 0.55)",
                 }}
-                whileTap={{ scale: 0.95 }}
-                className="relative flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-cyan-500 to-cyan-400 text-black text-sm sm:text-base font-bold rounded-full w-max shadow-[0_0_25px_rgba(34,211,238,0.6)] transition-all cursor-pointer overflow-hidden"
+                whileTap={{ scale: 0.97 }}
+                className="relative w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 text-zinc-950 text-sm sm:text-base font-extrabold rounded-full shadow-[0_0_25px_rgba(34,211,238,0.4)] transition-all cursor-pointer overflow-hidden"
               >
                 <motion.div
-                  animate={{ x: ["-100%", "250%"] }}
+                  animate={{ x: ["-120%", "260%"] }}
                   transition={{
-                    duration: 2.2,
+                    duration: 2.5,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent"
+                  className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
                 />
-                <MessageCircle size={18} className="relative" />
+                <MessageCircle size={18} className="relative shrink-0" />
                 <span className="relative">Fale com um Especialista</span>
               </motion.button>
             </a>
-            <button
+
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => scrollToId("projetos")}
-              className="relative px-6 sm:px-8 py-3 sm:py-4 border-2 border-purple-500/50 text-white text-sm sm:text-base font-bold rounded-full w-max hover:bg-purple-500/20 hover:border-purple-400 transition-all cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.25)] hover:shadow-[0_0_35px_rgba(168,85,247,0.6)]"
+              className="group w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-purple-500/15 border border-white/15 hover:border-purple-400/50 text-white text-sm sm:text-base font-bold backdrop-blur-md transition-all cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.15)]"
             >
-              Ver Projetos
-            </button>
+              <span>Ver Projetos</span>
+              <ArrowUpRight
+                size={17}
+                className="text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+              />
+            </motion.button>
           </div>
+        </div>
+
+        {/* ---------- COLUNA DIREITA: TERMINAL INTERATIVO ---------- */}
+        <div className="w-full max-w-md lg:max-w-lg xl:max-w-xl flex justify-center relative">
+          {/* Halo de luz atrás do terminal */}
+          {!isMobile && (
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+              className="absolute -inset-6 rounded-[2.5rem] opacity-30 blur-3xl pointer-events-none"
+              style={{
+                background:
+                  "conic-gradient(from 0deg, #a855f7, #22d3ee, #10b981, #a855f7)",
+              }}
+            />
+          )}
+
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+            whileHover={{ y: -5 }}
+            className="relative w-full rounded-2xl overflow-hidden border border-white/15 bg-zinc-950/85 md:backdrop-blur-2xl shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9),0_0_50px_-15px_rgba(168,85,247,0.45),inset_0_1px_0_rgba(255,255,255,0.12)]"
+          >
+            {/* Feixes luminosos nas bordas */}
+            <motion.div
+              animate={{ x: ["-100%", "220%"] }}
+              transition={{ duration: 3.2, repeat: Infinity, ease: "linear" }}
+              className="absolute top-0 left-0 h-[1.5px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
+            />
+            <motion.div
+              animate={{ x: ["220%", "-100%"] }}
+              transition={{ duration: 3.8, repeat: Infinity, ease: "linear" }}
+              className="absolute bottom-0 left-0 h-[1.5px] w-1/3 bg-gradient-to-r from-transparent via-purple-400 to-transparent"
+            />
+
+            {/* Barra Superior do Terminal com Abas */}
+            <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/10 bg-white/[0.03]">
+              <div className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-rose-500/90 shadow-[0_0_8px_rgba(244,63,94,0.7)]" />
+                <span className="w-3 h-3 rounded-full bg-amber-400/90 shadow-[0_0_8px_rgba(251,191,36,0.7)]" />
+                <span className="w-3 h-3 rounded-full bg-emerald-400/90 shadow-[0_0_8px_rgba(52,211,153,0.7)]" />
+              </div>
+
+              {/* Seletor de contexto */}
+              <div className="flex items-center gap-1 p-0.5 rounded-lg bg-black/50 border border-white/10 text-[11px] font-mono">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("automacao")}
+                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    activeTab === "automacao"
+                      ? "bg-purple-500/25 text-purple-200 border border-purple-400/40"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  deploy.sh
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("iot")}
+                  className={`px-2.5 py-1 rounded-md transition-all cursor-pointer ${
+                    activeTab === "iot"
+                      ? "bg-cyan-500/20 text-cyan-200 border border-cyan-400/40"
+                      : "text-zinc-500 hover:text-zinc-300"
+                  }`}
+                >
+                  iot_edge.py
+                </button>
+              </div>
+
+              <span className="hidden sm:inline text-[11px] text-zinc-500 font-mono">
+                {currentTerminal.file}
+              </span>
+            </div>
+
+            {/* Corpo do Console */}
+            <div className="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-3">
+              <div className="flex items-center gap-2 text-purple-300">
+                <span className="text-zinc-600 select-none">01</span>
+                <span className="text-cyan-400 font-bold">$</span>
+                <span className="truncate">{currentTerminal.command}</span>
+              </div>
+
+              <div className="space-y-1.5 pt-1">
+                {currentTerminal.logs.map((item, idx) => (
+                  <motion.div
+                    key={`${activeTab}-${item}`}
+                    initial={{ opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.25, delay: idx * 0.06 }}
+                    className="flex items-center gap-2.5 text-zinc-300"
+                  >
+                    <span className="text-zinc-600 select-none">
+                      0{idx + 2}
+                    </span>
+                    <CheckCircle2
+                      size={14}
+                      className="text-emerald-400 shrink-0"
+                    />
+                    <span>{item}</span>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="pt-2 border-t border-white/5 flex items-start gap-2 text-purple-300">
+                <span className="text-zinc-600 select-none">06</span>
+                <p className="break-words">
+                  <span className="text-cyan-400 font-bold">$</span> print(
+                  <span className="text-cyan-300">
+                    {currentTerminal.output}
+                  </span>
+                  )
+                  <span className="inline-block w-2 h-4 bg-cyan-400 ml-1.5 align-middle animate-pulse" />
+                </p>
+              </div>
+            </div>
+
+            {/* Rodapé de Telemetria */}
+            <div className="flex items-center justify-between px-5 py-2.5 border-t border-white/10 bg-black/50 text-[11px] font-mono text-zinc-400">
+              <span className="flex items-center gap-1.5 text-emerald-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                SISTEMA ATIVO
+              </span>
+              <span>LATÊNCIA: {currentTerminal.latency}</span>
+              <span className="text-purple-300">UPTIME 99.9%</span>
+            </div>
+          </motion.div>
+
+          {/* Badge Flutuante Superior */}
+          <motion.div
+            animate={{ y: [-5, 5, -5] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -top-4 -right-2 sm:-right-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-950/90 backdrop-blur-xl border border-purple-400/40 text-white text-xs font-bold shadow-[0_10px_30px_rgba(168,85,247,0.35)] whitespace-nowrap"
+          >
+            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-purple-500/25 text-purple-300">
+              <Zap size={12} />
+            </span>
+            <span>+200% produtividade</span>
+          </motion.div>
+
+          {/* Badge Flutuante Inferior */}
+          <motion.div
+            animate={{ y: [5, -5, 5] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute -bottom-4 -left-2 sm:-left-4 z-20 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-950/90 backdrop-blur-xl border border-cyan-400/40 text-white text-xs font-bold shadow-[0_10px_30px_rgba(34,211,238,0.3)] whitespace-nowrap"
+          >
+            <span className="flex items-center justify-center w-5 h-5 rounded-md bg-cyan-500/20 text-cyan-300">
+              <Cpu size={12} />
+            </span>
+            <span>+50 automações</span>
+          </motion.div>
         </div>
       </motion.div>
 
+      {/* Indicador de Scroll */}
       <motion.button
         type="button"
         onClick={() => scrollToId("sobre")}
         aria-label="Rolar para a próxima seção"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden md:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1 text-gray-400 hover:text-cyan-400 transition-colors cursor-pointer group"
+        animate={{ y: [0, 6, 0] }}
+        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        className="hidden md:flex relative z-10 mx-auto mt-8 flex-col items-center gap-1.5 text-zinc-400 hover:text-cyan-300 transition-colors cursor-pointer group"
       >
-        <motion.span
-          animate={{ opacity: [0.4, 1, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="text-[11px] tracking-[0.3em] uppercase font-bold"
-        >
+        <span className="text-[10px] tracking-[0.35em] uppercase font-bold">
           Explorar
-        </motion.span>
-        <div className="relative p-2 rounded-full border border-purple-500/40 group-hover:border-cyan-400/70 transition-colors shadow-[0_0_15px_rgba(168,85,247,0.3)] group-hover:shadow-[0_0_25px_rgba(34,211,238,0.5)]">
-          <ArrowDown size={18} />
+        </span>
+        <div className="p-2 rounded-full bg-white/[0.03] border border-white/15 group-hover:border-cyan-400/60 group-hover:bg-cyan-400/10 transition-all shadow-[0_0_20px_rgba(168,85,247,0.2)]">
+          <ArrowDown size={16} />
         </div>
       </motion.button>
     </section>
