@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "../data/content.js";
 import useMobile from "../hooks/useIsMobile.js";
+import MascoteSistema from "../assets/MascoteSistema.png";
 
 const systems = [
   {
@@ -197,63 +198,94 @@ export default function TailorMade() {
           </motion.div>
         </div>
 
-        <div className="flex flex-col mb-12 text-center md:text-left">
-          <motion.span
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-400 text-[11px] md:text-xs font-bold tracking-[0.25em] uppercase w-fit mx-auto md:mx-0 mb-3 overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)]"
-          >
+        <div className="flex flex-col md:flex-row items-center justify-between gap-8 lg:gap-12 mb-12">
+          <div className="flex-1 flex flex-col text-center md:text-left">
+            <motion.span
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="relative inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/40 text-purple-400 text-[11px] md:text-xs font-bold tracking-[0.25em] uppercase w-fit mx-auto md:mx-0 mb-3 overflow-hidden shadow-[0_0_20px_rgba(168,85,247,0.3)]"
+            >
+              <motion.div
+                animate={{ x: ["-100%", "200%"] }}
+                transition={{
+                  duration: 2.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/50 to-transparent"
+              />
+              <motion.span
+                animate={{ scale: [1, 1.4, 1] }}
+                transition={{ duration: 1.8, repeat: Infinity }}
+                className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]"
+              />
+              <span className="relative">Soluções Sob Medida</span>
+            </motion.span>
+
+            <h1 className="text-4xl md:text-6xl font-black tracking-tight">
+              <span className="text-purple-500 drop-shadow-[0_0_25px_rgba(168,85,247,0.9)]">
+                &lt;
+              </span>{" "}
+              <span className="bg-gradient-to-r from-white via-white to-gray-300 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+                Sistemas de Gestão
+              </span>{" "}
+              <span className="text-cyan-400 drop-shadow-[0_0_25px_rgba(34,211,238,0.9)]">
+                /&gt;
+              </span>
+            </h1>
+
+            <p className="text-gray-400 mt-4 max-w-2xl text-sm md:text-base">
+              Desenvolvemos sistemas personalizados para resolver o seu processo
+              — do estoque ao financeiro, da produção ao atendimento. Nada de
+              planilhas soltas: uma plataforma só sua, pensada para o seu
+              negócio.
+            </p>
+
             <motion.div
-              animate={{ x: ["-100%", "200%"] }}
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3 }}
+              whileHover={{ scale: 1.03 }}
+              className="relative mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/15 to-cyan-500/15 border border-purple-500/40 text-purple-300 text-xs sm:text-sm font-medium w-fit mx-auto md:mx-0 overflow-hidden shadow-[0_0_25px_rgba(168,85,247,0.3)]"
+            >
+              <motion.div
+                animate={{ x: ["-100%", "250%"] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
+              />
+              <Sparkles size={16} className="relative text-cyan-400" />
+              <span className="relative">
+                Orçamento gratuito e protótipo em até 7 dias
+              </span>
+            </motion.div>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5 }}
+            className="relative w-full md:w-1/2 max-w-[540px] flex justify-center"
+          >
+            <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-purple-600/25 via-fuchsia-500/15 to-cyan-500/25 blur-3xl pointer-events-none" />
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
               transition={{
-                duration: 2.4,
+                duration: 4.5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-purple-400/50 to-transparent"
-            />
-            <motion.span
-              animate={{ scale: [1, 1.4, 1] }}
-              transition={{ duration: 1.8, repeat: Infinity }}
-              className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]"
-            />
-            <span className="relative">Soluções Sob Medida</span>
-          </motion.span>
-
-          <h1 className="text-4xl md:text-6xl font-black tracking-tight">
-            <span className="text-purple-500 drop-shadow-[0_0_25px_rgba(168,85,247,0.9)]">
-              &lt;
-            </span>{" "}
-            <span className="bg-gradient-to-r from-white via-white to-gray-300 bg-clip-text text-transparent drop-shadow-[0_0_30px_rgba(255,255,255,0.3)]">
-              Sistemas de Gestão
-            </span>{" "}
-            <span className="text-cyan-400 drop-shadow-[0_0_25px_rgba(34,211,238,0.9)]">
-              /&gt;
-            </span>
-          </h1>
-
-          <p className="text-gray-400 mt-4 max-w-2xl text-sm md:text-base">
-            Desenvolvemos sistemas personalizados para resolver o seu processo —
-            do estoque ao financeiro, da produção ao atendimento. Nada de
-            planilhas soltas: uma plataforma só sua, pensada para o seu negócio.
-          </p>
-
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            whileHover={{ scale: 1.03 }}
-            className="relative mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/15 to-cyan-500/15 border border-purple-500/40 text-purple-300 text-xs sm:text-sm font-medium w-fit mx-auto md:mx-0 overflow-hidden shadow-[0_0_25px_rgba(168,85,247,0.3)]"
-          >
-            <motion.div
-              animate={{ x: ["-100%", "250%"] }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent"
-            />
-            <Sparkles size={16} className="relative text-cyan-400" />
-            <span className="relative">
-              Orçamento gratuito e protótipo em até 7 dias
-            </span>
+              className="relative w-full rounded-3xl bg-gradient-to-b from-white/[0.04] to-transparent border border-purple-400/20 p-4 sm:p-6 md:p-8 backdrop-blur-sm shadow-[0_0_40px_rgba(168,85,247,0.15)]"
+            >
+              <img
+                src={MascoteSistema}
+                alt="Mascote Sistemas sob Demanda"
+                className="w-full h-auto max-h-[240px] sm:max-h-[300px] md:max-h-[360px] object-contain mx-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]"
+              />
+            </motion.div>
           </motion.div>
         </div>
 
