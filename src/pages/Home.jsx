@@ -105,7 +105,7 @@ function Home() {
   return (
     <div className="relative w-full min-h-screen bg-black text-white font-sans overflow-x-hidden">
       <Helmet>
-        <title>Leading Page</title>
+        <title>DevStack - Soluções Tecnolígicas.</title>
       </Helmet>
 
       {/* Fundo fixo com shader gradient (memoizado) */}
@@ -131,7 +131,6 @@ function Home() {
           <Services />
           <Vision />
           <Process />
-          <Projects />
           <Team />
           <CTA />
           <Footer />

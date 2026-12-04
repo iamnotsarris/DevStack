@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 import { navLinks, whatsappLink } from "../../data/content";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { scrollToId } from "../../lib/scrollTo";
-import logo from "../../assets/logo.png";
+import Logosite from "../../assets/LogoSite.png";
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -57,9 +57,9 @@ function Navbar() {
             aria-label="Voltar ao topo"
           >
             <img
-              src={logo}
+              src={Logosite}
               alt="DevStack"
-              className="w-8 h-8 md:w-9 md:h-9 object-contain drop-shadow-[0_0_12px_rgba(97,34,197,0.4)] group-hover:scale-110 transition-transform"
+              className="w-8 h-8 md:w-9 md:h-9 object-contain drop-shadow-[0_0_12px_rgba(97,34,197,0.4)] group-hover:scale-110 transition-transform rounded-[10px]"
             />
             <span className="text-lg md:text-xl font-bold tracking-tight">
               &lt;Dev<span className="text-cyan-500">Stack/&gt;</span>

@@ -12,7 +12,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import heroImg from "../../assets/logo.png";
+import Mascote from "../../assets/Mascote.png";
 import { whatsappLink } from "../../data/content.js";
 import { fadeUpVariant } from "../../lib/animations";
 import { scrollToId } from "../../lib/scrollTo";
@@ -154,9 +154,9 @@ function Hero() {
             >
               <div className="absolute inset-1 rounded-xl bg-gradient-to-tr from-purple-500/20 to-cyan-400/20 blur-md" />
               <img
-                src={heroImg}
+                src={Mascote}
                 alt="Ícone DevStack"
-                className="relative w-10 sm:w-12 md:w-14 object-contain drop-shadow-[0_0_20px_rgba(168,85,247,0.9)]"
+                className="relative w-20 sm:w-20 md:w-20 object-contain drop-shadow-[0_0_20px_rgba(168,85,247,0.9)]"
               />
             </motion.div>
 

@@ -44,13 +44,13 @@ function Services() {
                 to={service.link}
                 variants={staggerItem}
                 whileHover={{
-                  y: -10,
+                  y: -8,
                   boxShadow:
-                    "0px 20px 50px -15px rgba(97, 34, 197, 0.6), 0px 0px 30px rgba(34, 211, 238, 0.2)",
+                    "0px 20px 50px -15px rgba(97, 34, 197, 0.65), 0px 0px 30px rgba(34, 211, 238, 0.25)",
                 }}
-                className="group relative flex flex-col h-full overflow-hidden bg-black/40 backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-8 no-underline text-inherit cursor-pointer transition-all duration-300 hover:border-purple-500/50 hover:bg-black/60"
+                whileTap={{ scale: 0.985 }}
+                className="group relative flex flex-col h-full overflow-hidden bg-black/50 backdrop-blur-md border border-white/15 rounded-2xl p-6 md:p-8 no-underline text-inherit cursor-pointer shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-colors duration-300 hover:border-purple-400/60 hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
-                {/* Grid decorativo no fundo */}
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity duration-500 pointer-events-none"
                   style={{
@@ -64,10 +64,8 @@ function Services() {
                   }}
                 />
 
-                {/* Brilho gradiente no hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/0 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                {/* Borda superior animada no hover */}
                 <motion.div
                   className="absolute top-0 left-0 h-[2px] w-0 bg-gradient-to-r from-purple-400 via-fuchsia-400 to-cyan-400 group-hover:w-full transition-all duration-700"
                   style={{
@@ -75,7 +73,6 @@ function Services() {
                   }}
                 />
 
-                {/* Ícone com glow cônico rotativo */}
                 <div className="relative mb-6 w-fit">
                   <motion.div
                     animate={{ rotate: 360 }}
@@ -90,31 +87,25 @@ function Services() {
                         "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
                     }}
                   />
-                  <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 group-hover:scale-110 group-hover:bg-black group-hover:border-purple-400 group-hover:text-cyan-400 transition-all duration-300">
+                  <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-purple-300 group-hover:scale-110 group-hover:bg-black group-hover:border-purple-400 group-hover:text-cyan-400 transition-all duration-300">
                     <Icon size={26} />
                   </div>
                 </div>
 
-                {/* Conteúdo */}
-                <h3 className="relative text-lg md:text-xl font-bold mb-2 md:mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-cyan-400 group-hover:bg-clip-text transition-all duration-300">
+                <h3 className="relative text-lg md:text-xl font-bold mb-2 md:mb-3 text-white group-hover:text-transparent group-hover:bg-gradient-to-r group-hover:from-purple-300 group-hover:to-cyan-300 group-hover:bg-clip-text transition-all duration-300">
                   {service.title}
                 </h3>
                 <p className="relative text-sm md:text-base text-gray-400 leading-relaxed mb-6 grow">
                   {service.description}
                 </p>
 
-                {/* Rodapé */}
-                <div className="relative mt-auto pt-4 border-t border-white/5 flex items-center justify-between text-sm font-bold text-purple-500/70 group-hover:text-cyan-400 transition-colors">
-                  <span>Acessar serviço</span>
-                  <motion.span
-                    whileHover={{ x: 5 }}
-                    transition={{ type: "spring", stiffness: 400 }}
-                  >
-                    <ArrowRight
-                      size={18}
-                      className="transform group-hover:translate-x-1 transition-transform duration-300"
-                    />
-                  </motion.span>
+                <div className="relative mt-auto pt-2">
+                  <div className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-r from-purple-600/25 via-fuchsia-600/15 to-cyan-500/15 border border-purple-400/40 text-white text-sm font-semibold shadow-[0_4px_15px_rgba(0,0,0,0.3)] group-hover:from-purple-600 group-hover:via-fuchsia-600 group-hover:to-cyan-500 group-hover:border-cyan-300/80 group-hover:shadow-[0_0_24px_rgba(34,211,238,0.4)] transition-all duration-300">
+                    <span>Acessar serviço</span>
+                    <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-white/10 border border-white/15 text-cyan-300 group-hover:bg-black/25 group-hover:border-white/30 group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                      <ArrowRight size={16} />
+                    </span>
+                  </div>
                 </div>
               </MotionLink>
             );
