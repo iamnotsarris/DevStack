@@ -16,7 +16,7 @@ import {
 import { whatsappLink } from "../data/content.js";
 import LazySketchfab from "../components/LazySketchfab.jsx";
 import useMobile from "../hooks/useIsMobile.js";
-import Impressao3D from "../assets/MascoteImpressao3d.png";
+import Impressao3D from "../assets/MascoteImpressao3D.png";
 
 const CATEGORIES = [
   "Todos",

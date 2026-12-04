@@ -8,13 +8,11 @@ import About from "../components/HomePages/About.jsx";
 import Services from "../components/HomePages/Services.jsx";
 import Vision from "../components/HomePages/Vision.jsx";
 import Process from "../components/HomePages/Process.jsx";
-import Projects from "../components/HomePages/Projects.jsx";
 import Team from "../components/HomePages/Team.jsx";
 import CTA from "../components/HomePages/CTA.jsx";
 import Footer from "../components/HomePages/Footer.jsx";
 import ScrollToTopButton from "../components/HomePages/ScrollToTopButton.jsx";
 import useMobile from "../hooks/useIsMobile.js";
-import { useReducedMotion } from "../hooks/useReducedMotion.js";
 
 /* ============================================================ */
 /* Fundo isolado + memoizado                                     */
