@@ -4,7 +4,9 @@ import { Menu, X } from "lucide-react";
 import { navLinks, whatsappLink } from "../../data/content";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { scrollToId } from "../../lib/scrollTo";
-import Logosite from "../../assets/LogoSite.png";
+import Logosite from "../../assets/LogoSite.webp";
+
+const navIds = navLinks.map((link) => link.id);
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -15,7 +17,7 @@ function Navbar() {
     damping: 25,
     restDelta: 0.001,
   });
-  const activeId = useScrollSpy(navLinks.map((link) => link.id));
+  const activeId = useScrollSpy(navIds);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -26,8 +28,16 @@ function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return () => {};
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [menuOpen]);
 
@@ -59,6 +69,7 @@ function Navbar() {
             <img
               src={Logosite}
               alt="DevStack"
+              decoding="async"
               className="w-8 h-8 md:w-9 md:h-9 object-contain drop-shadow-[0_0_12px_rgba(97,34,197,0.4)] group-hover:scale-110 transition-transform rounded-[10px]"
             />
             <span className="text-lg md:text-xl font-bold tracking-tight">
@@ -91,18 +102,19 @@ function Navbar() {
           </div>
 
           <div className="hidden lg:block">
-            <a href={whatsappLink} target="_blank" rel="noreferrer external">
-              <motion.button
-                whileHover={{
-                  scale: 1.05,
-                  boxShadow: "0px 0px 20px rgba(97, 34, 197, 0.4)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                className="px-5 py-2.5 bg-cyan-500 text-black text-sm font-bold rounded-full shadow-[0_0_15px_rgba(97,34,197,0.4)] hover:bg-cyan-400 transition-colors cursor-pointer"
-              >
-                Fale Conosco
-              </motion.button>
-            </a>
+            <motion.a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0px 0px 20px rgba(97, 34, 197, 0.4)",
+              }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-block px-5 py-2.5 bg-cyan-500 text-black text-sm font-bold rounded-full shadow-[0_0_15px_rgba(97,34,197,0.4)] hover:bg-cyan-400 transition-colors cursor-pointer"
+            >
+              Fale Conosco
+            </motion.a>
           </div>
 
           <button
@@ -110,6 +122,8 @@ function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             className="lg:hidden p-2 text-white cursor-pointer"
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-menu"
           >
             {menuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -119,6 +133,7 @@ function Navbar() {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
@@ -142,16 +157,11 @@ function Navbar() {
             <a
               href={whatsappLink}
               target="_blank"
-              rel="noreferrer external"
+              rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-2"
+              className="mt-2 block w-full text-center px-5 py-3 bg-purple-500 text-black text-base font-bold rounded-xl hover:bg-purple-400 transition-colors cursor-pointer"
             >
-              <button
-                type="button"
-                className="w-full px-5 py-3 bg-purple-500 text-black text-base font-bold rounded-xl hover:bg-purple-400 transition-colors cursor-pointer"
-              >
-                Fale Conosco
-              </button>
+              Fale Conosco
             </a>
           </motion.div>
         )}

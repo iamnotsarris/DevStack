@@ -1,27 +1,21 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import {
-  Bot,
-  Cpu,
-  Code2,
-  Workflow,
-  ScanFace,
-  LayoutDashboard,
-  ArrowRight,
-} from "lucide-react";
+import { Bot, Code2, LayoutDashboard, ArrowRight } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { services } from "../../data/content";
+import useMobile from "../../hooks/useIsMobile";
 import {
   staggerContainer,
   staggerItem,
   viewportOnce,
 } from "../../lib/animations";
 
-const icons = { Bot, Cpu, Code2, Workflow, ScanFace, LayoutDashboard };
+const icons = { Bot, Code2, LayoutDashboard };
 
-const MotionLink = motion(Link);
+const MotionLink = motion.create(Link);
 
 function Services() {
+  const isMobile = useMobile();
   return (
     <section
       id="servicos"
@@ -74,19 +68,21 @@ function Services() {
                 />
 
                 <div className="relative mb-6 w-fit">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 8 + idx,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"
-                    style={{
-                      background:
-                        "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
-                    }}
-                  />
+                  {!isMobile && (
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{
+                        duration: 8 + idx,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                      className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, #a855f7, #22d3ee, #6366f1, #a855f7)",
+                      }}
+                    />
+                  )}
                   <div className="relative w-12 h-12 md:w-14 md:h-14 rounded-xl bg-purple-500/15 border border-purple-400/35 flex items-center justify-center text-purple-300 group-hover:scale-110 group-hover:bg-black group-hover:border-purple-400 group-hover:text-cyan-400 transition-all duration-300">
                     <Icon size={26} />
                   </div>

@@ -13,10 +13,13 @@ import {
   Rotate3d,
   ArrowUpRight,
 } from "lucide-react";
-import { whatsappLink } from "../data/content.js";
+import {
+  buildWhatsappLink,
+  whatsappLinkModel,
+} from "../data/content.js";
 import LazySketchfab from "../components/LazySketchfab.jsx";
 import useMobile from "../hooks/useIsMobile.js";
-import Impressao3D from "../assets/MascoteImpressao3D.png";
+import Impressao3D from "../assets/MascoteImpressao3D.webp";
 
 const CATEGORIES = [
   "Todos",
@@ -103,13 +106,10 @@ const models = [
   },
 ];
 
-const getModelWhatsappUrl = (title) => {
-  const separator = whatsappLink.includes("?") ? "&" : "?";
-  const message = encodeURIComponent(
+const getModelWhatsappUrl = (title) =>
+  buildWhatsappLink(
     `Olá! Vi o modelo "${title}" no portfólio 3D e gostaria de solicitar um orçamento.`,
   );
-  return `${whatsappLink}${separator}text=${message}`;
-};
 
 export default function Models3D() {
   const isMobile = useMobile();
@@ -132,7 +132,7 @@ export default function Models3D() {
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
-        <title>Modelos 3D Interativos | Portfólio de Impressão 3D</title>
+        <title>Modelos 3D Interativos | DevStack</title>
         <meta
           name="description"
           content="Explore nosso catálogo interativo de modelos 3D. Rotacione cada peça e peça sua impressão personalizada sob demanda."
@@ -196,7 +196,7 @@ export default function Models3D() {
           </motion.div>
         ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <main className="relative z-10 max-w-7xl mx-auto">
         {/* Navegação superior */}
         <div className="mb-8 flex items-center justify-between">
           <motion.div
@@ -288,6 +288,7 @@ export default function Models3D() {
               <img
                 src={Impressao3D}
                 alt="Mascote Impressão 3D"
+                decoding="async"
                 className="w-full h-auto max-h-[240px] sm:max-h-[300px] md:max-h-[340px] object-contain mx-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)] select-none"
               />
             </motion.div>
@@ -374,7 +375,7 @@ export default function Models3D() {
                     <a
                       href={getModelWhatsappUrl(model.title)}
                       target="_blank"
-                      rel="noreferrer external"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-gradient-to-r hover:from-purple-600 hover:to-cyan-500 border border-white/10 hover:border-transparent text-xs sm:text-sm font-semibold text-gray-200 hover:text-black transition-all duration-300"
                     >
                       <MessageCircle size={15} />
@@ -453,27 +454,23 @@ export default function Models3D() {
             para você.
           </p>
 
-          <a
-            href={whatsappLink}
+          <motion.a
+            href={whatsappLinkModel}
             target="_blank"
-            rel="noreferrer external"
-            className="relative z-10 mt-2"
+            rel="noopener noreferrer"
+            whileHover={{
+              scale: 1.04,
+              boxShadow:
+                "0px 0px 40px rgba(168, 85, 247, 0.7), 0px 0px 55px rgba(34, 211, 238, 0.35)",
+            }}
+            whileTap={{ scale: 0.96 }}
+            className="relative z-10 mt-2 flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 text-black text-base font-bold rounded-full shadow-[0_0_30px_rgba(97,34,197,0.5)] transition-all cursor-pointer"
           >
-            <motion.button
-              whileHover={{
-                scale: 1.04,
-                boxShadow:
-                  "0px 0px 40px rgba(168, 85, 247, 0.7), 0px 0px 55px rgba(34, 211, 238, 0.35)",
-              }}
-              whileTap={{ scale: 0.96 }}
-              className="flex items-center gap-2.5 px-8 py-4 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 text-black text-base font-bold rounded-full shadow-[0_0_30px_rgba(97,34,197,0.5)] transition-all cursor-pointer"
-            >
-              <MessageCircle size={20} />
-              <span>Enviar meu modelo</span>
-            </motion.button>
-          </a>
+            <MessageCircle size={20} />
+            <span>Enviar meu modelo</span>
+          </motion.a>
         </motion.div>
-      </div>
+      </main>
     </div>
   );
 }

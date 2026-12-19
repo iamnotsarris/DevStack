@@ -29,22 +29,20 @@
 /* BASE                                                          */
 /* ============================================================ */
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: "Space Grotesk", sans-serif;
-  background-color: #000;
-  color: var(--text-primary);
-  overscroll-behavior-y: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-p {
-  color: white;
+  body {
+    font-family: "Space Grotesk", sans-serif;
+    background-color: #000;
+    color: var(--text-primary);
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 }
 
 /* ============================================================ */
@@ -94,12 +92,16 @@ p {
 }
 
 /* ============================================================ */
-/* PERFORMANCE — pular renderização de seções fora da tela       */
+/* UTILITÁRIOS                                                   */
 /* ============================================================ */
 
-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* ============================================================ */

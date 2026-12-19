@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 
 export function useScrollSpy(ids, options) {
   const [activeId, setActiveId] = useState(ids[0] ?? null);
+  const idsKey = ids.join(",");
 
   useEffect(() => {
-    const elements = ids
+    const idList = idsKey ? idsKey.split(",") : [];
+    const elements = idList
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -20,12 +22,16 @@ export function useScrollSpy(ids, options) {
           setActiveId(visible[0].target.id);
         }
       },
-      { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.25, 0.5, 0.75, 1], ...options },
+      {
+        rootMargin: "-20% 0px -70% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1],
+        ...options,
+      },
     );
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids, options]);
+  }, [idsKey, options]);
 
   return activeId;
 }

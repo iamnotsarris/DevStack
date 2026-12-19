@@ -3,14 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink, Sparkles, Star, Globe } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import useMobile from "../hooks/useIsMobile.js";
-import SIGEP from "../assets/Websites/sigep.png";
-import RESOURCEFLOW from "../assets/Websites/resourceflow.png";
-import LEADINGPAGE from "../assets/Websites/LeadingPage.png";
-import VITTA from "../assets/Websites/Vitta.png";
-import AGROGESTOR from "../assets/Websites/AgroGestor.png";
-import EVENTFLOW from "../assets/Websites/EventFlow.png";
-import FITMANAGER from "../assets/Websites/FitManager.png";
-import MascoteProjetos from "../assets/MascoteProjetos.png";
+import SIGEP from "../assets/Websites/sigep.webp";
+import RESOURCEFLOW from "../assets/Websites/resourceflow.webp";
+import LEADINGPAGE from "../assets/Websites/LeadingPage.webp";
+import VITTA from "../assets/Websites/Vitta.webp";
+import AGROGESTOR from "../assets/Websites/AgroGestor.webp";
+import EVENTFLOW from "../assets/Websites/EventFlow.webp";
+import FITMANAGER from "../assets/Websites/FitManager.webp";
+import MascoteProjetos from "../assets/MascoteProjetos.webp";
 
 const projects = [
   {
@@ -84,7 +84,11 @@ export default function Websites() {
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
-        <title>WebSites</title>
+        <title>Projetos Web | DevStack</title>
+        <meta
+          name="description"
+          content="Conheça os sites, landing pages e sistemas web desenvolvidos pela DevStack — soluções modernas, rápidas e focadas em resultados."
+        />
       </Helmet>
       <div
         className="fixed inset-0 opacity-20 pointer-events-none"
@@ -140,7 +144,7 @@ export default function Websites() {
           </motion.div>
         ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <main className="relative z-10 max-w-7xl mx-auto">
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -256,6 +260,7 @@ export default function Websites() {
               <img
                 src={MascoteProjetos}
                 alt="Mascote Projetos Web"
+                decoding="async"
                 className="w-full h-auto max-h-[240px] sm:max-h-[300px] md:max-h-[360px] object-contain mx-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]"
               />
             </motion.div>
@@ -281,24 +286,28 @@ export default function Websites() {
               style={{ transformPerspective: 1000 }}
               className="group relative flex flex-col bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden transition-colors shadow-lg"
             >
-              <motion.div
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{
-                  duration: 3 + index,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-20"
-              />
-              <motion.div
-                animate={{ x: ["200%", "-100%"] }}
-                transition={{
-                  duration: 4 + index,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-                className="absolute bottom-0 left-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-purple-400 to-transparent z-20"
-              />
+              {!isMobile && (
+                <>
+                  <motion.div
+                    animate={{ x: ["-100%", "200%"] }}
+                    transition={{
+                      duration: 3 + index,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent z-20"
+                  />
+                  <motion.div
+                    animate={{ x: ["200%", "-100%"] }}
+                    transition={{
+                      duration: 4 + index,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute bottom-0 left-0 h-[2px] w-1/4 bg-gradient-to-r from-transparent via-purple-400 to-transparent z-20"
+                  />
+                </>
+              )}
 
               <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-transparent to-cyan-500/15 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-10" />
 
@@ -306,6 +315,8 @@ export default function Websites() {
                 <img
                   src={project.image}
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full h-full group-hover:scale-110 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
@@ -345,7 +356,7 @@ export default function Websites() {
                 <motion.a
                   href={project.url}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   whileHover={{
                     scale: 1.02,
                     boxShadow:
@@ -373,7 +384,7 @@ export default function Websites() {
             </motion.div>
           ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

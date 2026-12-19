@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Zap, Globe } from "lucide-react";
 import SectionHeading from "./SectionHeading";
+import useMobile from "../../hooks/useIsMobile";
 import {
   staggerContainer,
   staggerItem,
@@ -39,6 +40,8 @@ const visions = [
 ];
 
 function Vision() {
+  const isMobile = useMobile();
+
   return (
     <section className="py-12 md:py-24 px-4 sm:px-6 max-w-5xl mx-auto w-full relative">
       <motion.div
@@ -52,25 +55,26 @@ function Vision() {
         <motion.div
           animate={{ y: [0, -20, 0], scale: [1, 1.2, 1] }}
           transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute top-1/2 -right-32 w-80 h-80 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
+          className="hidden md:block absolute top-1/2 -right-32 w-80 h-80 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
         />
 
         {/* Sparkles */}
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute pointer-events-none"
-            style={{ left: `${10 + i * 15}%`, top: `${15 + (i % 3) * 25}%` }}
-            animate={{ opacity: [0, 1, 0], scale: [0, 1, 0] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: i * 0.4,
-            }}
-          >
-            <div className="w-1 h-1 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]" />
-          </motion.div>
-        ))}
+        {!isMobile &&
+          [...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute pointer-events-none"
+              style={{ left: `${10 + i * 15}%`, top: `${15 + (i % 3) * 25}%` }}
+              animate={{ opacity: [0, 1, 0], scale: [0, 1, 0] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                delay: i * 0.4,
+              }}
+            >
+              <div className="w-1 h-1 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,1)]" />
+            </motion.div>
+          ))}
 
         <div className="relative">
           <SectionHeading

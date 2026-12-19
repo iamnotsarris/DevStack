@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
 import { team } from "../../data/content";
+import useMobile from "../../hooks/useIsMobile";
 import {
   staggerContainer,
   staggerItem,
@@ -8,6 +9,7 @@ import {
 } from "../../lib/animations";
 
 function Team() {
+  const isMobile = useMobile();
   return (
     <section
       id="equipe"
@@ -24,7 +26,7 @@ function Team() {
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute top-0 left-1/4 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
+          className="hidden md:block absolute top-0 left-1/4 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
         />
         <motion.div
           animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.7, 0.4] }}
@@ -33,7 +35,7 @@ function Team() {
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="hidden md:absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-cyan-500/15 blur-[100px] pointer-events-none"
+          className="hidden md:block absolute bottom-0 right-1/4 w-64 h-64 rounded-full bg-cyan-500/15 blur-[100px] pointer-events-none"
         />
 
         {/* Borda superior animada */}
@@ -51,28 +53,26 @@ function Team() {
                 key={member.name}
                 variants={staggerItem}
                 whileHover={{ y: -8 }}
-                className={`group flex flex-col items-center ${
-                  idx === team.length - 1 && team.length % 3 !== 0
-                    ? "sm:col-span-2 md:col-span-1"
-                    : ""
-                }`}
+                className="group flex flex-col items-center"
               >
                 {/* Avatar com glow duplo rotativo */}
                 <div className="relative mb-4">
                   {/* Glow cônico rotativo no hover */}
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{
-                      duration: 6 + idx,
-                      repeat: Infinity,
-                      ease: "linear",
-                    }}
-                    className="absolute -inset-2 rounded-full opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-500"
-                    style={{
-                      background:
-                        "conic-gradient(from 0deg, #a855f7, #22d3ee, #a855f7)",
-                    }}
-                  />
+                  {!isMobile && (
+                    <motion.div
+                      animate={{ rotate: 360 }}
+                      transition={{
+                        duration: 6 + idx,
+                        repeat: Infinity,
+                        ease: "linear",
+                      }}
+                      className="absolute -inset-2 rounded-full opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-500"
+                      style={{
+                        background:
+                          "conic-gradient(from 0deg, #a855f7, #22d3ee, #a855f7)",
+                      }}
+                    />
+                  )}
                   {/* Anel de gradiente estático */}
                   <motion.div
                     whileHover={{ scale: 1.08, rotate: -3 }}
@@ -82,6 +82,8 @@ function Team() {
                       <img
                         src={member.image}
                         alt={member.name}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover rounded-full group-hover:scale-110 transition-transform duration-500"
                       />
                     </div>

@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Sparkles, ArrowUpRight, Heart } from "lucide-react";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/logo.webp";
 import { navLinks, whatsappLink } from "../../data/content";
 import { scrollToId } from "../../lib/scrollTo";
 
@@ -15,12 +15,12 @@ function Footer() {
       <motion.div
         animate={{ x: [0, 40, 0], y: [0, -20, 0], scale: [1, 1.15, 1] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden md:absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
+        className="hidden md:block absolute -top-20 left-1/4 w-72 h-72 rounded-full bg-purple-600/15 blur-[120px] pointer-events-none"
       />
       <motion.div
         animate={{ x: [0, -30, 0], y: [0, 25, 0], scale: [1, 1.2, 1] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-        className="hidden md:absolute -bottom-20 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none"
+        className="hidden md:block absolute -bottom-20 right-1/4 w-80 h-80 rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none"
       />
 
       {/* Borda superior animada */}
@@ -55,6 +55,8 @@ function Footer() {
               <img
                 src={logo}
                 alt="DevStack"
+                loading="lazy"
+                decoding="async"
                 className="relative w-8 h-8 object-contain drop-shadow-[0_0_15px_rgba(168,85,247,0.8)] group-hover:scale-110 transition-transform"
               />
             </motion.div>
@@ -138,7 +140,7 @@ function Footer() {
           <motion.a
             href={whatsappLink}
             target="_blank"
-            rel="noreferrer external"
+            rel="noopener noreferrer"
             whileHover={{ x: 5 }}
             className="group relative flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors cursor-pointer"
           >

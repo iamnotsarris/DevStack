@@ -1,13 +1,21 @@
 import joaoImg from "../assets/team/Joao.jpg";
-import victorImg from "../assets/team/victor.jpg";
+import victorImg from "../assets/team/victor.webp";
 import PedroLucas from "../assets/team/PedroLucas.jpg";
 import James from "../assets/team/James.jpg";
 
-export const whatsappLink =
-  "https://wa.me/558994072096?text=Olá!%20Vim%20pelo%20site%20da%20DevStack%20e%20gostaria%20de%20falar%20com%20um%20especialista.";
+export const WHATSAPP_BASE_URL = "https://wa.me/558994072096";
 
-export const whatsappLinkModel =
-  "https://wa.me/558994072096?text=Olá!%20Vim%20pelo%20site%20da%20DevStack%20e%20gostaria%20de%20pedir%20uma%20impressão%203D.";
+export function buildWhatsappLink(message) {
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+}
+
+export const whatsappLink = buildWhatsappLink(
+  "Olá! Vim pelo site da DevStack e gostaria de falar com um especialista.",
+);
+
+export const whatsappLinkModel = buildWhatsappLink(
+  "Olá! Vim pelo site da DevStack e gostaria de pedir uma impressão 3D.",
+);
 
 export const navLinks = [
   { id: "sobre", label: "Sobre" },

@@ -24,9 +24,13 @@ function TechMarquee() {
       >
         {[...techStacks, ...techStacks].map((tech, idx) => (
           <motion.img
-            key={idx}
+            key={`${tech.alt}-${idx}`}
             src={tech.src}
             alt={tech.alt}
+            width={40}
+            height={40}
+            loading="lazy"
+            decoding="async"
             whileHover={{ scale: 1.15, y: -3 }}
             className="h-8 md:h-10 w-auto opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-300 cursor-pointer object-contain drop-shadow-[0_0_15px_rgba(168,85,247,0)] hover:drop-shadow-[0_0_15px_rgba(168,85,247,0.8)]"
           />

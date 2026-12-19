@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
@@ -12,7 +13,7 @@ import {
   Workflow,
   Zap,
 } from "lucide-react";
-import Mascote from "../../assets/Mascote.png";
+import Mascote from "../../assets/Mascote.webp";
 import { whatsappLink } from "../../data/content.js";
 import { fadeUpVariant } from "../../lib/animations";
 import { scrollToId } from "../../lib/scrollTo";
@@ -51,6 +52,8 @@ const TERMINAL_TABS = {
     latency: "8ms",
   },
 };
+
+const MotionLink = motion.create(Link);
 
 function Hero() {
   const isMobile = useMobile();
@@ -156,6 +159,7 @@ function Hero() {
               <img
                 src={Mascote}
                 alt="Ícone DevStack"
+                decoding="async"
                 className="relative w-20 sm:w-20 md:w-20 object-contain drop-shadow-[0_0_20px_rgba(168,85,247,0.9)]"
               />
             </motion.div>
@@ -207,39 +211,34 @@ function Hero() {
 
           {/* Botões de Ação */}
           <div className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto pt-1">
-            <a
+            <motion.a
               href={whatsappLink}
-              className="w-full sm:w-auto decoration-0"
               target="_blank"
-              rel="noreferrer external"
+              rel="noopener noreferrer"
+              whileHover={{
+                scale: 1.03,
+                boxShadow: "0px 0px 40px rgba(34, 211, 238, 0.55)",
+              }}
+              whileTap={{ scale: 0.97 }}
+              className="relative w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 text-zinc-950 text-sm sm:text-base font-extrabold rounded-full shadow-[0_0_25px_rgba(34,211,238,0.4)] transition-all cursor-pointer overflow-hidden decoration-0"
             >
-              <motion.button
-                whileHover={{
-                  scale: 1.03,
-                  boxShadow: "0px 0px 40px rgba(34, 211, 238, 0.55)",
+              <motion.div
+                animate={{ x: ["-120%", "260%"] }}
+                transition={{
+                  duration: 2.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
                 }}
-                whileTap={{ scale: 0.97 }}
-                className="relative w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 text-zinc-950 text-sm sm:text-base font-extrabold rounded-full shadow-[0_0_25px_rgba(34,211,238,0.4)] transition-all cursor-pointer overflow-hidden"
-              >
-                <motion.div
-                  animate={{ x: ["-120%", "260%"] }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-                />
-                <MessageCircle size={18} className="relative shrink-0" />
-                <span className="relative">Fale com um Especialista</span>
-              </motion.button>
-            </a>
+                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+              />
+              <MessageCircle size={18} className="relative shrink-0" />
+              <span className="relative">Fale com um Especialista</span>
+            </motion.a>
 
-            <motion.button
-              type="button"
+            <MotionLink
+              to="/sites"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              onClick={() => scrollToId("projetos")}
               className="group w-full sm:w-auto flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/[0.04] hover:bg-purple-500/15 border border-white/15 hover:border-purple-400/50 text-white text-sm sm:text-base font-bold backdrop-blur-md transition-all cursor-pointer shadow-[0_0_20px_rgba(168,85,247,0.15)]"
             >
               <span>Ver Projetos</span>
@@ -247,7 +246,7 @@ function Hero() {
                 size={17}
                 className="text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
               />
-            </motion.button>
+            </MotionLink>
           </div>
         </div>
 

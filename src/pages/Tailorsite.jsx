@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { whatsappLink } from "../data/content.js";
 import useMobile from "../hooks/useIsMobile.js";
-import MascoteSistema from "../assets/MascoteSistema.png";
+import MascoteSistema from "../assets/MascoteSistema.webp";
 
 const systems = [
   {
@@ -113,7 +113,11 @@ export default function TailorMade() {
   return (
     <div className="relative min-h-screen bg-black text-white p-4 sm:p-6 md:p-10 font-sans overflow-hidden">
       <Helmet>
-        <title>Stacks</title>
+        <title>Sistemas de Gestão Sob Medida | DevStack</title>
+        <meta
+          name="description"
+          content="Desenvolvemos sistemas de gestão sob medida: estoque, CRM, agendamento, financeiro, ordens de produção e dashboards personalizados."
+        />
       </Helmet>
       <div
         className="fixed inset-0 opacity-20 pointer-events-none"
@@ -169,7 +173,7 @@ export default function TailorMade() {
           </motion.div>
         ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto">
+      <main className="relative z-10 max-w-7xl mx-auto">
         <div className="mb-8">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -283,6 +287,7 @@ export default function TailorMade() {
               <img
                 src={MascoteSistema}
                 alt="Mascote Sistemas sob Demanda"
+                decoding="async"
                 className="w-full h-auto max-h-[240px] sm:max-h-[300px] md:max-h-[360px] object-contain mx-auto drop-shadow-[0_15px_30px_rgba(0,0,0,0.8)]"
               />
             </motion.div>
@@ -310,15 +315,17 @@ export default function TailorMade() {
                 style={{ transformPerspective: 1000 }}
                 className="group relative flex flex-col bg-black/60 md:backdrop-blur-md border border-white/10 rounded-2xl p-6 md:p-7 overflow-hidden transition-colors shadow-lg"
               >
-                <motion.div
-                  animate={{ x: ["-100%", "200%"] }}
-                  transition={{
-                    duration: 3 + index,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
-                />
+                {!isMobile && (
+                  <motion.div
+                    animate={{ x: ["-100%", "200%"] }}
+                    transition={{
+                      duration: 3 + index,
+                      repeat: Infinity,
+                      ease: "linear",
+                    }}
+                    className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
+                  />
+                )}
 
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-25 transition-opacity duration-500 pointer-events-none"
@@ -593,34 +600,30 @@ export default function TailorMade() {
             e um orçamento fechado, sem compromisso.
           </p>
 
-          <a
+          <motion.a
             href={whatsappLink}
             target="_blank"
-            rel="noreferrer external"
-            className="relative z-10 mt-3"
+            rel="noopener noreferrer"
+            whileHover={{
+              scale: 1.06,
+              boxShadow:
+                "0px 0px 45px rgba(97, 34, 197, 0.8), 0px 0px 60px rgba(34, 211, 238, 0.4)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            className="relative z-10 mt-3 flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-500 text-black text-base font-bold rounded-full shadow-[0_0_30px_rgba(97,34,197,0.6)] transition-all cursor-pointer overflow-hidden"
           >
-            <motion.button
-              whileHover={{
-                scale: 1.06,
-                boxShadow:
-                  "0px 0px 45px rgba(97, 34, 197, 0.8), 0px 0px 60px rgba(34, 211, 238, 0.4)",
+            <motion.div
+              animate={{ x: ["-100%", "250%"] }}
+              transition={{
+                duration: 2.2,
+                repeat: Infinity,
+                ease: "easeInOut",
               }}
-              whileTap={{ scale: 0.95 }}
-              className="relative flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 via-fuchsia-500 to-purple-500 text-black text-base font-bold rounded-full shadow-[0_0_30px_rgba(97,34,197,0.6)] transition-all cursor-pointer overflow-hidden"
-            >
-              <motion.div
-                animate={{ x: ["-100%", "250%"] }}
-                transition={{
-                  duration: 2.2,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
-              />
-              <MessageCircle size={20} className="relative" />
-              <span className="relative">Solicitar orçamento</span>
-            </motion.button>
-          </a>
+              className="absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/60 to-transparent"
+            />
+            <MessageCircle size={20} className="relative" />
+            <span className="relative">Solicitar orçamento</span>
+          </motion.a>
         </motion.div>
 
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -658,7 +661,7 @@ export default function TailorMade() {
             </motion.div>
           ))}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

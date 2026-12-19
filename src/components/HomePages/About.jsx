@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Sparkles, TrendingUp } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { stats } from "../../data/content";
+import useMobile from "../../hooks/useIsMobile";
 import {
   fadeUpVariant,
   staggerContainer,
@@ -10,6 +11,7 @@ import {
 } from "../../lib/animations";
 
 function About() {
+  const isMobile = useMobile();
   return (
     <section
       id="sobre"
@@ -26,12 +28,12 @@ function About() {
         <motion.div
           animate={{ x: [0, 40, 0], y: [0, -20, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute -top-20 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
+          className="hidden md:block absolute -top-20 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
         />
         <motion.div
           animate={{ x: [0, -30, 0], y: [0, 25, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none"
+          className="hidden md:block absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none"
         />
 
         {/* Borda superior animada */}
@@ -85,16 +87,18 @@ function About() {
                 {/* Brilho interno no hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/0 to-purple-500/20 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
-                <motion.div
-                  animate={{ opacity: [0.4, 1, 0.4] }}
-                  transition={{
-                    duration: 2 + idx * 0.3,
-                    repeat: Infinity,
-                  }}
-                  className="absolute top-2 right-2"
-                >
-                  <Sparkles size={10} className="text-cyan-400" />
-                </motion.div>
+                {!isMobile && (
+                  <motion.div
+                    animate={{ opacity: [0.4, 1, 0.4] }}
+                    transition={{
+                      duration: 2 + idx * 0.3,
+                      repeat: Infinity,
+                    }}
+                    className="absolute top-2 right-2"
+                  >
+                    <Sparkles size={10} className="text-cyan-400" />
+                  </motion.div>
+                )}
 
                 <span className="relative text-2xl md:text-3xl font-black bg-gradient-to-br from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
                   {stat.value}
