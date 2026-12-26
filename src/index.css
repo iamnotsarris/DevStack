@@ -1,148 +1,366 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap");
-
 @import "tailwindcss";
 
-:root {
-  /* Fundo / vazio */
-  --void-900: #05030a;
-  --void-800: #0a0714;
-  --void-700: #120b22;
+/* ============================================================ */
+/* TOKENS                                                        */
+/* Cores tiradas da logo e do mascote: luz magenta de um lado,   */
+/* ciano do outro, sobre um preto arroxeado.                     */
+/* ============================================================ */
 
-  /* Roxo (identidade) */
-  --violet-glow: #a855f7;
-  --violet-light: #c084fc;
-  --violet-deep: #6366f1;
-  --violet-rgb: 168, 85, 247;
-  --violet-brand-rgb: 97, 34, 197;
+@theme {
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
 
-  /* Ciano (ação) */
-  --cyan-glow: #22d3ee;
-  --cyan-deep: #06b6d4;
-  --cyan-rgb: 34, 211, 238;
+  --color-ink: #07050f;
+  --color-surface: #0f0b1c;
+  --color-raised: #181129;
+  --color-line: #2b2246;
 
-  /* Texto */
-  --text-primary: #f5f3ff;
-  --text-muted: #a5a1c2;
+  --color-snow: #f5f2ff;
+  --color-mist: #b5aed0;
+
+  --color-flare: #e35bf7; /* magenta */
+  --color-plasma: #ab7dff; /* violeta */
+  --color-pulse: #6a8bff; /* azul */
+  --color-volt: #35e4f0; /* ciano: ação */
 }
 
 /* ============================================================ */
 /* BASE                                                          */
 /* ============================================================ */
 
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    scrollbar-color: var(--color-line) var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  font-family: "Space Grotesk", sans-serif;
-  background-color: #000;
-  color: var(--text-primary);
-  overscroll-behavior-y: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-snow);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
 
-p {
-  color: white;
-}
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
 
-/* ============================================================ */
-/* SELEÇÃO / SCROLLBAR / FOCO                                    */
-/* ============================================================ */
+  p {
+    text-wrap: pretty;
+  }
 
-::selection {
-  background-color: rgba(var(--violet-rgb), 0.45);
-  color: #fff;
-}
+  button {
+    cursor: pointer;
+  }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
+  ::selection {
+    background-color: var(--color-plasma);
+    color: var(--color-ink);
+  }
 
-::-webkit-scrollbar-track {
-  background: #000;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--violet-rgb), 0.6),
-    rgba(var(--cyan-rgb), 0.6)
-  );
-  border-radius: 999px;
-  border: 2px solid #000;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    180deg,
-    rgba(var(--violet-rgb), 0.9),
-    rgba(var(--cyan-rgb), 0.9)
-  );
-}
-
-* {
-  scrollbar-color: rgba(var(--violet-rgb), 0.5) #000;
-  scrollbar-width: thin;
-}
-
-:focus-visible {
-  outline: 2px solid rgba(var(--violet-rgb), 0.75);
-  outline-offset: 2px;
+  :focus-visible {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 3px;
+  }
 }
 
 /* ============================================================ */
-/* PERFORMANCE — pular renderização de seções fora da tela       */
+/* COMPONENTES                                                   */
 /* ============================================================ */
 
-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 500px;
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .band {
+    padding-block: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      transform 0.2s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--color-volt);
+    color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background-color: #8af3fa;
+  }
+
+  .btn-ghost {
+    border: 1px solid #4a3d73;
+    background-color: rgb(24 17 41 / 0.6);
+    color: var(--color-snow);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-plasma);
+    background-color: var(--color-raised);
+  }
+
+  .card {
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background-color: var(--color-surface);
+    transition: border-color 0.25s;
+  }
+
+  a.card:hover,
+  .card-hover:hover {
+    border-color: var(--color-plasma);
+  }
+
+  .brand-text {
+    background: linear-gradient(
+      95deg,
+      var(--color-flare),
+      var(--color-plasma) 45%,
+      var(--color-volt)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Luz ambiente: magenta à esquerda e ciano à direita, como no mascote */
+  .stage-light {
+    background:
+      radial-gradient(
+        46rem 34rem at 48% 42%,
+        rgb(150 40 220 / 0.34),
+        transparent 70%
+      ),
+      radial-gradient(
+        44rem 36rem at 96% 48%,
+        rgb(20 170 210 / 0.3),
+        transparent 70%
+      );
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      rgb(171 125 255 / 0.28) 1px,
+      transparent 1.5px
+    );
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  }
+
+  /* Dissolve as bordas do PNG do mascote no fundo */
+  .mascot-fade {
+    mask-image:
+      linear-gradient(to bottom, #000 78%, transparent 98%),
+      linear-gradient(to right, transparent, #000 5%, #000 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  .cta-field {
+    background: linear-gradient(
+      105deg,
+      #4d0f78 0%,
+      #33198a 42%,
+      #123a80 72%,
+      #075a6c 100%
+    );
+  }
+
+  .marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .orbit-dot {
+    offset-path: path(
+      "M 20 330 A 290 92 -18 1 1 572 150 A 290 92 -18 1 1 20 330"
+    );
+    animation: orbit 14s linear infinite;
+  }
+
+  .orbit-dot-front {
+    animation-name: orbit, orbit-front;
+    animation-duration: 14s;
+  }
+
+  .flow {
+    stroke-dasharray: 5 13;
+    animation: flow 1.6s linear infinite;
+  }
+
+  .log-line {
+    animation: log-in 0.3s ease-out both;
+  }
+
+  .cursor {
+    animation: blink 1.1s steps(1) infinite;
+  }
 }
 
 /* ============================================================ */
-/* ACESSIBILIDADE — respeitar "prefers-reduced-motion"           */
+/* MOVIMENTO                                                     */
+/* Só transform/opacity, sem JavaScript. Navegadores sem         */
+/* animation-timeline mostram tudo parado e visível.             */
 /* ============================================================ */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes orbit-front {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  50.01%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .draw-line {
+      transform-origin: left;
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    display: block;
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ============================================================ */
-/* MOBILE — reduzir custos de GPU                                */
-/* ============================================================ */
-
-@media (max-width: 768px) {
-  /* Fallback: força blur leve em qualquer backdrop-blur pesado */
-  [class*="backdrop-blur-2xl"],
-  [class*="backdrop-blur-xl"],
-  [class*="backdrop-blur-md"] {
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  /* Desativa drop-shadows gigantes (caro de rasterizar) */
-  [class*="drop-shadow-[0_0_"] {
-    filter: none !important;
+  .marquee,
+  .float,
+  .orbit-dot,
+  .orbit-dot-front,
+  .flow,
+  .log-line,
+  .cursor {
+    animation: none;
   }
-}
 
-/* ============================================================ */
-/* MOBILE — reduzir ainda mais em aparelhos fracos               */
-/* ============================================================ */
-
-@media (max-width: 480px) {
-  /* Reduz scrollbar a quase invisível em telas pequenas */
-  ::-webkit-scrollbar {
-    width: 4px;
+  .marquee-wrap {
+    overflow-x: auto;
   }
 }

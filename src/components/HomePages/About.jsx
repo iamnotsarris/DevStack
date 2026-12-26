@@ -1,112 +1,117 @@
-import { motion } from "framer-motion";
-import { Sparkles, TrendingUp } from "lucide-react";
+import { useState } from "react";
+import { Check } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { stats } from "../../data/content";
-import {
-  fadeUpVariant,
-  staggerContainer,
-  staggerItem,
-  viewportOnce,
-} from "../../lib/animations";
+import StackDiagram from "./StackDiagram";
+import { stackLayers, stats } from "../../data/content";
+
+function Console({ layer }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line bg-ink font-mono text-sm">
+      <div className="flex items-center gap-2 border-b border-line bg-raised px-4 py-3">
+        <span className="size-3 rounded-full bg-[#ff5f6d]" />
+        <span className="size-3 rounded-full bg-[#ffc24b]" />
+        <span className="size-3 rounded-full bg-[#3ddc97]" />
+        <span className="ml-2 truncate text-mist">devstack: {layer.id}</span>
+      </div>
+      {/* A "key" reinicia a animação das linhas ao trocar de camada */}
+      <div key={layer.id} className="min-h-[11.5rem] space-y-2.5 p-5">
+        <p className="break-words">
+          <span className="text-volt">$ </span>
+          {layer.command}
+        </p>
+        {layer.logs.map((log, i) => (
+          <p
+            key={log}
+            className="log-line flex items-start gap-2.5 text-mist"
+            style={{ animationDelay: `${0.15 + i * 0.14}s` }}
+          >
+            <Check
+              size={16}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-[#3ddc97]"
+            />
+            {log}
+          </p>
+        ))}
+        <p aria-hidden="true">
+          <span className="text-volt">$ </span>
+          <span className="cursor inline-block h-4 w-2 bg-volt align-middle" />
+        </p>
+      </div>
+    </div>
+  );
+}
 
 function About() {
+  const [activeId, setActiveId] = useState(stackLayers[0].id);
+  const active = stackLayers.find((layer) => layer.id === activeId);
+
   return (
-    <section
-      id="sobre"
-      className="scroll-mt-24 py-12 md:py-16 px-4 sm:px-6 max-w-5xl mx-auto w-full relative"
-    >
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={viewportOnce}
-        variants={staggerContainer}
-        className="relative bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl flex flex-col h-full p-6 sm:p-8 md:p-10 overflow-hidden"
-      >
-        {/* Orbs de fundo */}
-        <motion.div
-          animate={{ x: [0, 40, 0], y: [0, -20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute -top-20 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[100px] pointer-events-none"
-        />
-        <motion.div
-          animate={{ x: [0, -30, 0], y: [0, 25, 0] }}
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden md:absolute -bottom-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-[110px] pointer-events-none"
-        />
-
-        {/* Borda superior animada */}
-        <motion.div
-          animate={{ x: ["-100%", "200%"] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-          className="absolute top-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-purple-400 to-transparent"
-        />
-        <motion.div
-          animate={{ x: ["200%", "-100%"] }}
-          transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-          className="absolute bottom-0 left-0 h-[2px] w-1/3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
-        />
-
-        <div className="relative">
-          <SectionHeading
-            kicker="Quem somos"
-            title="Mais Sobre Nós"
-            align="left"
-          />
-          <motion.p
-            variants={fadeUpVariant}
-            className="text-base md:text-lg text-gray-300 leading-relaxed text-center md:text-left"
-          >
+    <section id="sobre" className="band">
+      <div className="shell">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-x-20">
+          <SectionHeading title="Mais sobre nós" className="!mb-0">
             A DevStack nasceu da necessidade de otimizar processos repetitivos e
-            transformar ideias complexas em sistemas ágeis. Nosso foco principal
-            é utilizar tecnologias modernas e arquiteturas escaláveis para
-            entregar não apenas código, mas sim{" "}
-            <span className="bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
+            transformar ideias complexas em sistemas ágeis. Usamos tecnologias
+            modernas e arquiteturas escaláveis para entregar não apenas código,
+            mas{" "}
+            <strong className="font-semibold text-snow">
               tempo e produtividade
-            </span>{" "}
+            </strong>{" "}
             para os nossos clientes.
-          </motion.p>
+          </SectionHeading>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-8 md:mt-10">
-            {stats.map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                variants={staggerItem}
-                whileHover={{
-                  y: -6,
-                  rotateX: 4,
-                  rotateY: -4,
-                  boxShadow:
-                    "0px 15px 40px -10px rgba(97, 34, 197, 0.5), 0px 0px 25px rgba(34, 211, 238, 0.25)",
-                  borderColor: "rgba(168,85,247,0.5)",
-                }}
-                style={{ transformPerspective: 1000 }}
-                className="relative flex flex-col items-center md:items-start gap-1 p-4 rounded-xl bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 overflow-hidden cursor-default"
-              >
-                {/* Brilho interno no hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 via-purple-500/0 to-purple-500/20 opacity-0 hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+          <div className="reveal lg:row-span-2">
+            <StackDiagram
+              layers={stackLayers}
+              activeId={activeId}
+              onSelect={setActiveId}
+            />
+          </div>
 
-                <motion.div
-                  animate={{ opacity: [0.4, 1, 0.4] }}
-                  transition={{
-                    duration: 2 + idx * 0.3,
-                    repeat: Infinity,
-                  }}
-                  className="absolute top-2 right-2"
-                >
-                  <Sparkles size={10} className="text-cyan-400" />
-                </motion.div>
+          <div>
+            <div className="mb-6" role="group" aria-label="Camadas do sistema">
+              {stackLayers.map((layer) => {
+                const isActive = layer.id === activeId;
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveId(layer.id)}
+                    className={`grid w-full grid-cols-[auto_1fr] items-baseline gap-x-4 border-b border-line py-3.5 text-left transition-colors sm:grid-cols-[auto_11rem_1fr] ${
+                      isActive ? "text-snow" : "text-mist hover:text-snow"
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`size-2.5 rounded-[3px] transition-transform ${isActive ? "scale-150" : ""}`}
+                      style={{ backgroundColor: layer.color }}
+                    />
+                    <span className="text-lg font-semibold">{layer.label}</span>
+                    <span className="col-start-2 text-mist sm:col-start-3">
+                      {layer.description}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-                <span className="relative text-2xl md:text-3xl font-black bg-gradient-to-br from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]">
-                  {stat.value}
-                </span>
-                <span className="relative text-xs md:text-sm text-gray-400 text-center md:text-left">
-                  {stat.label}
-                </span>
-              </motion.div>
-            ))}
+            <Console layer={active} />
           </div>
         </div>
-      </motion.div>
+
+        <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line pt-10 md:mt-24 lg:grid-cols-4">
+          {stats.map(({ value, label }) => (
+            <div key={label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-2 max-w-44 text-mist">{label}</dt>
+              <dd className="text-6xl leading-none font-bold tracking-tight md:text-7xl">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
     </section>
   );
 }

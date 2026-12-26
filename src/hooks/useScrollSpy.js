@@ -1,31 +1,33 @@
 import { useEffect, useState } from "react";
 
-export function useScrollSpy(ids, options) {
-  const [activeId, setActiveId] = useState(ids[0] ?? null);
+/**
+ * Retorna o id da seção que cruza o meio da tela (ou null).
+ * "ids" precisa ser uma referência estável, definida fora do componente.
+ */
+export function useScrollSpy(ids, enabled = true) {
+  const [activeId, setActiveId] = useState(null);
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
-    if (elements.length === 0) return;
+    if (!enabled) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          setActiveId(visible[0].target.id);
-        }
+        entries.forEach(({ isIntersecting, target }) => {
+          setActiveId((current) => {
+            if (isIntersecting) return target.id;
+            return current === target.id ? null : current;
+          });
+        });
       },
-      { rootMargin: "-20% 0px -70% 0px", threshold: [0, 0.25, 0.5, 0.75, 1], ...options },
+      { rootMargin: "-45% 0px -54% 0px" },
     );
 
-    elements.forEach((el) => observer.observe(el));
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
     return () => observer.disconnect();
-  }, [ids, options]);
+  }, [ids, enabled]);
 
-  return activeId;
+  return enabled ? activeId : null;
 }

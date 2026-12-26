@@ -7,9 +7,21 @@
       name="description"
       content="DevStack — automação de processos, IoT, sistemas embarcados e desenvolvimento web fullstack sob medida para o seu negócio."
     />
-    <meta name="theme-color" content="#000000" />
-    <link rel="icon" type="image/png" href="/src/assets/LogoSite.png" />
-    <title>DevStack &mdash; Automação, IoT e Desenvolvimento Web</title>
+    <meta name="theme-color" content="#07050f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="DevStack" />
+    <meta
+      property="og:title"
+      content="DevStack | Automação, IoT e Desenvolvimento Web"
+    />
+    <meta
+      property="og:description"
+      content="Automação de processos, IoT e desenvolvimento web sob medida para o seu negócio."
+    />
+    <link rel="icon" type="image/png" sizes="64x64" href="/logo-64.png" />
+    <link rel="apple-touch-icon" href="/logo-180.png" />
+    <title>DevStack | Automação, IoT e Desenvolvimento Web</title>
   </head>
   <body>
     <!-- Aproveite o maximo de tempo que voce tem, meu mano. O tempo, a vida, os momentos, as pessoas... Elas nao voltam. De um abraço nas pessoas que voce ama, diga o que sente para elas. Nunca e tarde para recomecar! 
@@ -20,7 +32,9 @@
     <script type="module" src="src/Main.jsx"></script>
   </body>
   <script>
-    (() => {
+    // Widgets de acessibilidade (UserWay e VLibras). São carregados só depois
+    // que a página terminou de abrir, para não atrasar o conteúdo.
+    const loadAccessibilityWidgets = () => {
       const MOBILE_BREAKPOINT = "(max-width: 767px)";
 
       const isMobile = window.matchMedia(MOBILE_BREAKPOINT).matches;
@@ -56,6 +70,12 @@
         }
       };
       document.body.appendChild(vlibrasScript);
-    })();
+    };
+
+    window.addEventListener("load", () => {
+      const whenIdle =
+        window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1));
+      whenIdle(loadAccessibilityWidgets, { timeout: 3000 });
+    });
   </script>
 </html>
